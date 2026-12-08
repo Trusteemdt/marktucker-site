@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mark Tucker, Writer</title>
+<meta name="description" content="Mark Tucker: forty years of research into money, equity and the estate. A Remedy Through Time: the free essay, talks, the treatise and the books.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#f1f3f6; --paper-2:#e4e8ee; --ink:#14244a; --ink-soft:#4a5672; --rule:#b9c1cf;
+  --seal:#8c2a22; --brass:#94701f; --card:#fbfcfd;
+  --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --body:"Source Serif 4","Iowan Old Style",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --measure:64ch;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0e1526; --paper-2:#152037; --ink:#dfe5f1; --ink-soft:#9aa6bf; --rule:#2e3b57;
+  --seal:#e07a6c; --brass:#d4ae5a; --card:#121b30; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0e1526; --paper-2:#152037; --ink:#dfe5f1; --ink-soft:#9aa6bf; --rule:#2e3b57;
+  --seal:#e07a6c; --brass:#d4ae5a; --card:#121b30; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.075rem;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto}
+
+header.mast{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.mast .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:baseline;justify-content:space-between;padding-block:.8rem}
+.name{font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:.01em;text-decoration:none}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.1rem}
+nav a{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;color:var(--ink-soft)}
+nav a:hover{color:var(--seal)}
+
+section{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:0 2.5rem;padding-block:4.5rem;border-bottom:3px double var(--rule)}
+.folio{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);padding-top:.55rem}
+.folio b{display:block;font-family:var(--display);font-size:2.4rem;letter-spacing:0;color:var(--brass);font-weight:500;line-height:1;margin-bottom:.4rem}
+.col{min-width:0}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;line-height:1.08;margin:0}
+h2{font-size:clamp(2rem,4.2vw,2.9rem);margin-bottom:1.2rem}
+h3{font-size:1.4rem;margin-bottom:.4rem}
+p{max-width:var(--measure);margin:0 0 1rem}
+.lede{font-size:1.2rem;color:var(--ink-soft)}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--seal);margin-bottom:.9rem;display:block}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3rem;padding-block:5rem 4.5rem;border-bottom:3px double var(--rule);align-items:end}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--seal)}
+.hero .lede{margin-top:1.5rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
+.btn{display:inline-block;font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:.85rem 1.2rem;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--seal);border-color:var(--seal);color:var(--paper)}
+.btn[aria-disabled="true"]{opacity:.55;cursor:default}
+.btn[aria-disabled="true"]:hover{background:var(--ink);border-color:var(--ink)}
+
+.account{background:var(--card);border:1px solid var(--rule);font-family:var(--mono);font-size:.85rem}
+.account caption{caption-side:top;text-align:left;padding:.8rem 1rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid var(--rule);background:var(--card)}
+.account table{width:100%;border-collapse:collapse}
+.account td{padding:.7rem 1rem;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.account td.n{text-align:right;white-space:nowrap}
+.account tr.total td{border-bottom:3px double var(--ink);font-weight:500}
+.account .note{padding:.9rem 1rem;font-family:var(--body);font-style:italic;color:var(--ink-soft);font-size:.98rem}
+.neg{color:var(--seal)}
+
+.path{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:0;border-top:1px solid var(--rule)}
+.path li{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;gap:1rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--rule)}
+.path .step{font-family:var(--mono);font-size:.8rem;color:var(--brass)}
+.path strong{font-family:var(--display);font-weight:500;font-size:1.25rem}
+.path span.d{display:block;color:var(--ink-soft);font-size:.98rem}
+.path .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+
+/* MailerLite signup, styled to the page */
+.ml-form-embedContainer{max-width:34rem;margin-top:1.4rem}
+.ml-block-form .ml-form-fieldRow input{width:100%;font:inherit;font-size:1rem;padding:.8rem .9rem;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:0}
+.ml-error input{border-color:var(--seal)!important}
+.ml-form-recaptcha{margin:.8rem 0}
+.ml-form-embedSubmit{margin-top:.2rem}
+.ml-form-embedSubmit button.loading{display:none}
+.ml-form-embedSubmitLoad{display:inline-block;width:20px;height:20px}
+.ml-form-embedSubmitLoad:after{content:" ";display:block;width:11px;height:11px;margin:1px;border-radius:50%;border:3px solid currentColor;border-color:currentColor currentColor currentColor transparent;animation:mlspin 1.2s linear infinite}
+@keyframes mlspin{to{transform:rotate(360deg)}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.row-success{padding:1rem 1.2rem;border:1px solid var(--rule);background:var(--card)}
+.row-success h3{margin-bottom:.4rem}
+.formnote{font-family:var(--mono);font-size:.78rem;color:var(--ink-soft);margin-top:.7rem;min-height:1.2em}
+
+blockquote{margin:2rem 0 0;padding:0 0 0 1.2rem;border-left:2px solid var(--seal);font-family:var(--display);font-style:italic;font-size:1.45rem;line-height:1.3;max-width:34ch}
+blockquote cite{display:block;font-family:var(--mono);font-style:normal;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-top:.7rem}
+
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule);margin-top:1.8rem}
+.ch{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1rem;display:grid;grid-template-rows:auto 1fr auto;gap:.4rem;background:var(--card)}
+.ch .no{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;color:var(--brass)}
+.ch .t{font-family:var(--display);font-size:1.1rem;line-height:1.25;color:var(--ink-soft);font-style:italic}
+.ch .row{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:.8rem}
+.ch .row a{text-decoration:none;border-bottom:1px solid var(--seal);color:var(--seal)}
+.ch .row .soon{color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em;font-size:.7rem}
+.bundle{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;padding:1.2rem;border:1px solid var(--ink)}
+.bundle .price{font-family:var(--display);font-size:2rem}
+.bundle .price small{font-family:var(--mono);font-size:.75rem;color:var(--ink-soft);letter-spacing:.08em;margin-left:.4rem}
+
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:2rem;margin-top:1.5rem}
+.book{border-top:3px solid var(--ink);padding-top:1.1rem}
+.book .series{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.book h3{font-size:1.8rem;margin:.35rem 0 .7rem}
+.status{display:inline-block;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .5rem;border:1px solid var(--brass);color:var(--brass);margin-bottom:.8rem}
+ol.toc{margin:.6rem 0 0;padding-left:1.6rem;columns:2 12rem;column-gap:1.5rem}
+ol.toc li{break-inside:avoid;padding:.12rem 0;font-size:.98rem}
+ol.toc li::marker{font-family:var(--mono);font-size:.78rem;color:var(--brass)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:.6rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+
+.genres{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:0;border-top:1px solid var(--rule)}
+.genres li{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:.4rem 2rem;padding:1.1rem 0;border-bottom:1px solid var(--rule)}
+.genres strong{font-family:var(--display);font-weight:500;font-size:1.3rem}
+.genres span{color:var(--ink-soft)}
+
+.talk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,16rem);gap:2rem;margin-top:1.5rem;padding:1.5rem;background:var(--paper-2)}
+.talk dl{margin:0;font-family:var(--mono);font-size:.82rem;display:grid;gap:.8rem}
+.talk dt{color:var(--ink-soft);text-transform:uppercase;letter-spacing:.12em;font-size:.7rem}
+.talk dd{margin:0}
+
+.addr{font-family:var(--mono);font-size:1.05rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:1rem}
+.addr code{font:inherit;padding:.5rem .7rem;border:1px solid var(--rule);background:var(--card);user-select:all}
+
+.portraits{float:right;margin:0 0 1.2rem 2rem;width:min(42%,300px)}
+.portrait{margin:0 0 1.4rem}
+.portrait img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+.portrait figcaption{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--ink-soft);margin-top:.5rem;line-height:1.45}
+.portrait.small{width:48%;margin-left:auto}
+.portrait.small figcaption{font-style:italic;font-family:var(--body);font-size:.86rem;letter-spacing:0}
+@media (max-width:560px){.portraits{float:none;width:100%;max-width:340px;margin:0 0 1.4rem}.portrait.small{width:55%;margin-left:0}}
+.purpose{padding-block:3rem;border-bottom:3px double var(--rule);max-width:none}
+.purpose .lede{font-size:1.35rem;max-width:48ch}
+.edu{font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;color:var(--ink-soft);margin:0}
+footer{padding-block:2.5rem 3rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;color:var(--ink-soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+
+@media (max-width:760px){
+  section{grid-template-columns:minmax(0,1fr);padding-block:3.2rem}
+  .folio{display:flex;align-items:baseline;gap:.8rem;margin-bottom:1rem;padding-top:0}
+  .folio b{font-size:1.6rem;margin:0}
+  .hero{grid-template-columns:minmax(0,1fr);padding-block:3rem;gap:2.2rem}
+  .talk{grid-template-columns:minmax(0,1fr)}
+  .genres li{grid-template-columns:minmax(0,1fr)}
+  .path li{grid-template-columns:2.2rem minmax(0,1fr)}
+  .path .tag{grid-column:2}
+}
+@media screen and (max-width:480px){.g-recaptcha{transform:scale(.85);transform-origin:0 0}}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="name" href="#top">Mark Tucker</a>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#essay">The Essay</a></li>
+      <li><a href="#talks">Talks</a></li>
+      <li><a href="#treatise">Treatise</a></li>
+      <li><a href="#books">Books</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#about">About</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <div class="hero">
+    <div>
+      <span class="eyebrow">A Remedy Through Time</span>
+      <h1>Consideration was tendered. <em>Substance was withheld.</em></h1>
+      <p class="lede">Forty years of research into money, equity and the estate, written for anyone willing to look beneath the surface. There is no such thing as money, only promises written as obligations, and a ledger with two sides, equal and opposite.</p>
+      <p class="lede" style="color:var(--ink)">You were told the legal side. <em>But what of the living side?</em> Consciousness keeps a ledger too.</p>
+      <div class="cta">
+        <a class="btn" href="#essay">Read the free essay</a>
+        <a class="btn ghost" href="#treatise">The treatise</a>
+      </div>
+    </div>
+    <div class="account" role="figure" aria-label="The account, balanced by compensatio">
+      <table>
+        <caption>The account · balanced by compensatio</caption>
+        <tbody>
+          <tr><td>Constitutor obligation</td><td class="n neg">−1</td></tr>
+          <tr><td>Origination credit, never returned</td><td class="n">+1</td></tr>
+          <tr class="total"><td>Balance of account</td><td class="n">0</td></tr>
+        </tbody>
+      </table>
+      <div class="note">Every debit has its credit. The question is who holds it.</div>
+    </div>
+  </div>
+
+  <div class="purpose">
+    <span class="eyebrow">Why this site</span>
+    <p class="lede" style="color:var(--ink)">This site introduces the other side of economics and law: the side you were never shown, where the people and the institutions meet on the same ledger.</p>
+    <p class="edu">For education only. Nothing on this site is legal, financial or tax advice.</p>
+  </div>
+
+  <section id="essay">
+    <div class="folio"><b>i</b>Free essay</div>
+    <div class="col">
+      <span class="eyebrow">Start here</span>
+      <h2>From Space to Equity: money and the pyramids</h2>
+      <p class="lede">The philosophical foundation of Compensatio. Why the Great Pyramid can never be priced, where money really begins, and why equity is the still point.</p>
+      <p>Free to read. Leave your email, confirm it, and the essay arrives in your inbox, along with notice of new pieces and talk dates.</p>
+
+      <div id="mlb2-49646129" class="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-49646129">
+        <div class="ml-form-embedWrapper embedForm">
+          <div class="ml-form-embedBody ml-form-embedBodyDefault row-form">
+            <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2854549/forms/206254373028759521/subscribe" data-code="" method="post" target="_blank">
+              <div class="ml-form-formContent">
+                <div class="ml-form-fieldRow ml-last-item">
+                  <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
+                    <label for="ml-email" class="eyebrow" style="margin:0 0 .5rem">Email address</label>
+                    <input id="ml-email" aria-label="email" aria-required="true" type="email" class="form-control" data-inputmask="" name="fields[email]" placeholder="you@example.com" autocomplete="email">
+                  </div>
+                </div>
+              </div>
+              <div class="ml-form-recaptcha ml-validate-required">
+                <div class="g-recaptcha" data-sitekey="6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD"></div>
+              </div>
+              <input type="hidden" name="ml-submit" value="1">
+              <div class="ml-form-embedSubmit">
+                <button type="submit" class="btn primary">Send me the essay</button>
+                <button disabled="disabled" style="display:none" type="button" class="btn loading">
+                  <span class="ml-form-embedSubmitLoad"></span><span class="sr-only">Sending…</span>
+                </button>
+              </div>
+              <input type="hidden" name="anticsrf" value="true">
+            </form>
+          </div>
+          <div class="ml-form-successBody row-success" style="display:none">
+            <div class="ml-form-successContent">
+              <h3>Thank you.</h3>
+              <p>Check your inbox and confirm your email. The essay follows straight after.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ol class="path" aria-label="The reading path">
+        <li><span class="step">I</span><span><strong>The essay</strong><span class="d">From space to equity: money, the pyramids and the still point.</span></span><span class="tag">Free</span></li>
+        <li><span class="step">II</span><span><strong>The compensatio talk</strong><span class="d">The remedy, explained in a room, with questions.</span></span><span class="tag">Ticketed</span></li>
+        <li><span class="step">III</span><span><strong>The treatise</strong><span class="d">Twenty-two chapters, bought one at a time.</span></span><span class="tag">$10 / chapter</span></li>
+        <li><span class="step">IV</span><span><strong>The books</strong><span class="d">The argument carried to the general reader.</span></span><span class="tag">Series</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="talks">
+    <div class="folio"><b>ii</b>Talks</div>
+    <div class="col">
+      <span class="eyebrow">The talk series</span>
+      <h2>Compensatio: the remedy hidden through time</h2>
+      <p>Compensatio is the Roman setting-off of debts and credits against each other. Paired with <i>constitutum debiti alieni</i>, the undertaking of another's debt, it explains how the estate came to carry obligations it never originated, and how the account is brought back to balance.</p>
+      <div class="talk">
+        <div>
+          <h3>The Illusion of Having</h3>
+          <p>An evening talk for anyone, from the curious to lawyers and accountants. The argument in plain language, then the depth for those who want it.</p>
+          <a class="btn" href="#essay">Join the list for dates</a>
+        </div>
+        <dl>
+          <div><dt>Launch city</dt><dd>Adelaide, South Australia</dd></div>
+          <div><dt>Dates</dt><dd>Announced to the mailing list first</dd></div>
+          <div><dt>Format</dt><dd>Talk, then open questions</dd></div>
+        </dl>
+      </div>
+      <blockquote>Non remittitur peccatum nisi restituatur ablatum.<cite>Augustine, Letter 153 · without restitution, no absolution</cite></blockquote>
+    </div>
+  </section>
+
+  <section id="treatise">
+    <div class="folio"><b>iii</b>Treatise</div>
+    <div class="col">
+      <span class="eyebrow">A Remedy Through Time · the full framework</span>
+      <h2>The Remedy Hidden Through Time</h2>
+      <p class="lede">The complete work in twenty-two chapters: estate, equity, the Law Merchant and the architecture of money, from Roman law to Basel.</p>
+      <p>Each chapter is sold on its own as a PDF, so you can begin wherever your question lies. Chapters are released in turn; the mailing list hears first.</p>
+
+      <div class="chapters" id="chapters" aria-label="Chapters"></div>
+
+      <div class="bundle">
+        <div><h3 style="margin:0">The complete treatise</h3><span style="color:var(--ink-soft)">All twenty-two chapters, one download.</span></div>
+        <div class="price">$150<small>AUD · saves $70</small></div>
+        <a class="btn" href="#essay" id="bundle-buy">Notify me on release</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="books">
+    <div class="folio"><b>iv</b>Books</div>
+    <div class="col">
+      <span class="eyebrow">The series</span>
+      <h2>Books in A Remedy Through Time</h2>
+      <p class="lede">Book by book, the series takes you from seeing how the record is built, to holding your own beneficial title, to settling the account within yourself, and from there to building a future that is truly your own.</p>
+      <div class="books">
+        <article class="book">
+          <span class="series">A Remedy Through Time</span>
+          <h3>The Illusion of Having</h3>
+          <span class="status">In progress</span>
+          <p>Every chapter has two halves: a parable from Elm Hollow, told by Tucker's daughter, and the argument the parable stands for.</p>
+          <p>The system keeps excellent records of legal title. So document your beneficial title, engage with the system rather than escape it, and recognise that the whole difference is competence in the law.</p>
+          <div class="split"><span>How the record is built · 1–6</span><span>The remedy · 7–11</span></div>
+          <ol class="toc">
+            <li>The Chalk</li>
+            <li>Ten Lent, Eleven Owed</li>
+            <li>Guidelines</li>
+            <li>Presumed Dead</li>
+            <li>The Language of the Book</li>
+            <li>The Man with the Staff</li>
+            <li>Two Forums</li>
+            <li>The Missing Fiduciary</li>
+            <li>The Chest</li>
+            <li>The Third Column</li>
+            <li>Nothing Is Missing</li>
+          </ol>
+        </article>
+        <article class="book">
+          <span class="series">A Remedy Through Time</span>
+          <h3>What Happened to Australia</h3>
+          <span class="status">In preparation</span>
+          <p>The history beneath the country's institutions: how a federation of people became an administration of accounts, traced through its own instruments from 1900 forward.</p>
+          <a class="btn ghost" href="#essay">Notify me on release</a>
+        </article>
+        <article class="book">
+          <span class="series">A Remedy Through Time</span>
+          <h3>The Coherent Ledger of Space and Time</h3>
+          <span class="status">In progress</span>
+          <p><i>Natural law at work in the mind, told as the notebook of a man who lived beside the bank.</i></p>
+          <p>In the village of Elm Hollow, an economist named Tobias Hale kept a lamp lit at his desk long after the bank next door had closed its books. The bank counted what a thing was worth and what was owed on it. Tobias kept a third column that nobody had ruled, and this book is what he put in it.</p>
+          <ol class="toc" start="0">
+            <li>Origin</li>
+            <li>The Ledger</li>
+            <li>The Geometry of Return</li>
+            <li>Delay</li>
+            <li>The Knot</li>
+            <li>Presence</li>
+            <li>The Price</li>
+            <li>The Last Entry</li>
+          </ol>
+          <p style="margin-top:.8rem;color:var(--ink-soft)">With the forty maxims Tobias taught, set at the back to be worked through one at a time.</p>
+          <p style="font-family:var(--display);font-style:italic;font-size:1.15rem">Keep it lit for whoever walks past.</p>
+          <a class="btn ghost" href="#essay">Notify me on release</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="writing">
+    <div class="folio"><b>v</b>Writing</div>
+    <div class="col">
+      <span class="eyebrow">Essays by genre</span>
+      <h2>Come in through the door that interests you</h2>
+      <ul class="genres">
+        <li><strong>Money &amp; Banking</strong><span>The three tiers, credit creation, the illusion of having, Basel and the international layer.</span></li>
+        <li><strong>Equity &amp; Trusts</strong><span>The two forums, the trust as the bridge, the missing fiduciary, the protector.</span></li>
+        <li><strong>History &amp; the State</strong><span>The wardship, territory, and the plumbing from 1900 to Basel III.</span></li>
+        <li><strong>Philosophy &amp; Conscience</strong><span>Be, do, have. Restitution and conscience, from Augustine to Emerson.</span></li>
+        <li><strong>The Road</strong><span>Shorter, personal pieces from a working life: living light, thirteen tubs, the long haul.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="folio"><b>vi</b>About</div>
+    <div class="col">
+      <span class="eyebrow">The author</span>
+      <h2>Forty years of research, written from the road and desk</h2>
+      <div class="portraits">
+        <figure class="portrait">
+          <img src="mark-tucker-road.jpg" width="900" height="1009" alt="Mark Tucker smiling in the cab of his truck, wearing sunglasses and a green shirt" loading="lazy">
+          <figcaption>In the cab, on the long haul</figcaption>
+        </figure>
+        <figure class="portrait small">
+          <img src="mark-tucker.jpg" width="886" height="1050" alt="Mark Tucker with a few alterations: a black and white portrait with wild white hair and a tweed jacket" loading="lazy">
+          <figcaption>If you see a truck driver above, trust me: you'll see the other guy by the end of it.</figcaption>
+        </figure>
+      </div>
+      <p>I never meant to take up driving road trains up to sixty metres long. But after twenty years in commerce, I'll admit I didn't have an answer about money, finance and the serious questions facing this Western civilisation, and I stayed behind the wheel far too long. I saw much of Australia, paid for by a transport company, and places most people will never see.</p>
+      <p>Driving gave me the time to think and to write. It was like meditating twelve-plus hours a day, while life, which is to say time, passed me by. I couldn't face taking up a directorship again without truly weighing the consequences, and without something I wanted to put my name to.</p>
+      <p>Driving is an unhealthy, tiring, high-risk and important job in the Australian economy. Many do make a career of it, but I'll admit it isn't a healthy one if you value your time and your family. It can be a place to stick your head in the sand, like an ostrich, so you don't have to deal with who you really are, challenge yourself, or deepen your understanding.</p>
+      <p><i>To the blokes I met along the way: honestly, you taught me to be humble. You work your literal butts off while managing your fatigue. Thank you for being a bunch of legends, the kind you'd share a cold beer with. I met many.</i></p>
+      <p>Now it's time to share what I've learnt, and the things I know too much about, from forty years of study in trust law, equity, the Law Merchant and commercial law: the principle beneath the explanation, and the architecture that connects money, law and conscience.</p>
+      <p>The work operates within equity and the Law Merchant, not against statute. Equity follows the law: it came not to destroy the law but to fulfil it.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="folio"><b>vii</b>Contact</div>
+    <div class="col">
+      <span class="eyebrow">Talks, bookings and correspondence</span>
+      <h2>Write to Mark</h2>
+      <p>For talk bookings, chapter enquiries and professional correspondence.</p>
+      <div class="addr"><code id="addr">mark@marktucker.com.au</code><button class="btn ghost" type="button" id="copy">Copy address</button></div>
+      <p class="formnote" id="copynote" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer><div class="wrap"><span>© 2026 Mark Tucker · marktucker.com.au · For education only, not legal, financial or tax advice</span><span>A Remedy Through Time</span></div></footer>
+
+<script>
+/* Chapter grid. To put a chapter on sale, add its title and Payhip link below. */
+var CHAPTERS = [
+  /* {t:"Chapter title", url:"https://payhip.com/b/XXXX"}, */
+];
+(function(){
+  var grid=document.getElementById('chapters');
+  for(var i=1;i<=22;i++){
+    var c=CHAPTERS[i-1]||{};
+    var d=document.createElement('div');d.className='ch';
+    var no='CHAPTER '+(i<10?'0':'')+i;
+    var title=c.t||'Title and abstract to come';
+    var buy=c.url?'<a href="'+c.url+'" target="_blank" rel="noopener">Buy</a>':'<span class="soon">Coming soon</span>';
+    d.innerHTML='<span class="no">'+no+'</span><span class="t">'+title+'</span><span class="row"><span>$10 AUD</span>'+buy+'</span>';
+    grid.appendChild(d);
+  }
+  var c=document.getElementById('copy'),cn=document.getElementById('copynote');
+  c.addEventListener('click',function(){
+    var t=document.getElementById('addr').textContent;
+    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('addr'));var s=getSelection();s.removeAllRanges();s.addRange(r);cn.textContent='Selected. Copy it from here.';}
+    try{navigator.clipboard.writeText(t).then(function(){cn.textContent='Copied.';},sel);}catch(x){sel();}
+  });
+})();
+function ml_webform_success_49646129(){
+  var $=window.ml_jQuery||window.jQuery;
+  if($){$('.ml-subscribe-form-49646129 .row-success').show();$('.ml-subscribe-form-49646129 .row-form').hide();}
+  else{document.querySelector('.ml-subscribe-form-49646129 .row-success').style.display='block';document.querySelector('.ml-subscribe-form-49646129 .row-form').style.display='none';}
+}
+</script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script src="https://groot.mailerlite.com/js/w/webforms.min.js?v83147fa8ce2d95cb73ece7f28b469519"></script>
+<script>fetch("https://assets.mailerlite.com/jsonp/2854549/forms/206254373028759521/takel");</script>
+</body>
+</html>
