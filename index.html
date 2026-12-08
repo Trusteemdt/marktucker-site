@@ -137,7 +137,10 @@ ol.toc li::marker{font-family:var(--mono);font-size:.78rem;color:var(--brass)}
 .portrait.small{width:48%;margin-left:auto}
 .portrait.small figcaption{font-style:italic;font-family:var(--body);font-size:.86rem;letter-spacing:0}
 @media (max-width:560px){.portraits{float:none;width:100%;max-width:340px;margin:0 0 1.4rem}.portrait.small{width:55%;margin-left:0}}
-.purpose{padding-block:3rem;border-bottom:3px double var(--rule);max-width:none}
+.purpose{padding-block:3rem;border-bottom:3px double var(--rule);max-width:none;display:grid;grid-template-columns:minmax(0,34rem) minmax(0,1fr);gap:2.5rem}
+.flybox{position:relative;margin-right:5rem}
+.fly{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:760px){.purpose{grid-template-columns:minmax(0,1fr);gap:1.8rem}.flybox{position:static;margin-right:0}.fly{position:static;max-width:22rem;height:auto}}
 .purpose .lede{font-size:1.35rem;max-width:48ch}
 .edu{font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;color:var(--ink-soft);margin:0}
 footer{padding-block:2.5rem 3rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;color:var(--ink-soft)}
@@ -199,9 +202,34 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
   </div>
 
   <div class="purpose">
-    <span class="eyebrow">Why this site</span>
-    <p class="lede" style="color:var(--ink)">This site introduces the other side of economics and law: the side you were never shown, where the people and the institutions meet on the same ledger.</p>
-    <p class="edu">For education only. Nothing on this site is legal, financial or tax advice.</p>
+    <div>
+      <span class="eyebrow">Why this site</span>
+      <p class="lede" style="color:var(--ink)">This site introduces the other side of economics and law: the side you were never shown, where the people and the institutions meet on the same ledger.</p>
+      <p class="edu">For education only. Nothing on this site is legal, financial or tax advice.</p>
+    </div>
+    <div class="flybox"><svg class="fly" xmlns="http://www.w3.org/2000/svg" viewBox="50 60 1100 720" role="img" aria-label="A butterfly. Left wing: this is the economics we have all been taught. Right wing: this is the economics they withheld.">
+  <defs>
+    <g id="w">
+      <path d="M592 395 C 540 300, 430 150, 250 95 C 120 55, 60 120, 85 230 C 105 325, 195 395, 305 445 C 215 525, 205 700, 300 745 C 390 772, 480 690, 530 600 C 565 535, 585 480, 594 440 Z" stroke-width="4"/>
+    </g>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#w" style="stroke:var(--ink)"/>
+    <use href="#w" style="stroke:var(--seal)" transform="translate(1200 0) scale(-1 1)"/>
+    <path d="M600 330 C 588 380, 588 520, 600 610 C 612 520, 612 380, 600 330 Z" style="stroke:var(--brass)" stroke-width="3.5"/>
+    <circle cx="600" cy="312" r="14" style="stroke:var(--brass)" stroke-width="3.5"/>
+    <path d="M594 300 C 575 240, 545 200, 515 185" style="stroke:var(--brass)" stroke-width="3"/>
+    <path d="M606 300 C 625 240, 655 200, 685 185" style="stroke:var(--brass)" stroke-width="3"/>
+  </g>
+  <circle cx="512" cy="183" r="6" style="fill:var(--brass)"/><circle cx="688" cy="183" r="6" style="fill:var(--brass)"/>
+  <g font-family="Bodoni Moda, Didot, Georgia, serif" font-weight="500" text-anchor="middle" font-size="44">
+    <text style="fill:var(--ink)"><tspan x="290" y="215">This is the</tspan><tspan x="290" dy="54">economics we</tspan><tspan x="290" dy="54">have all been</tspan><tspan x="290" dy="54">taught</tspan></text>
+    <text style="fill:var(--seal)" font-style="italic"><tspan x="910" y="235">This is the</tspan><tspan x="910" dy="54">economics</tspan><tspan x="910" dy="54">they withheld</tspan></text>
+  </g>
+  <g font-family="IBM Plex Mono, Menlo, monospace" font-size="19" letter-spacing="3" text-anchor="middle" style="fill:var(--ink-soft)">
+    <text x="360" y="575">THE LEGAL SIDE</text><text x="840" y="575">THE LIVING SIDE</text>
+  </g>
+<rect x="455" y="372" width="290" height="96" rx="8" style="fill:var(--paper);stroke:var(--brass)" stroke-width="2"/><g text-anchor="middle" style="fill:var(--brass)"><text x="600" y="418" font-family="Bodoni Moda, Didot, Georgia, serif" font-weight="500" font-size="44">$0</text><text x="600" y="452" font-family="IBM Plex Mono, Menlo, monospace" font-size="22" letter-spacing="1">by mutual set-off</text></g></svg></div>
   </div>
 
   <section id="essay">
