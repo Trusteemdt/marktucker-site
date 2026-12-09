@@ -143,6 +143,15 @@ ol.toc li::marker{font-family:var(--mono);font-size:.78rem;color:var(--brass)}
 @media (max-width:760px){.purpose{grid-template-columns:minmax(0,1fr);gap:1.8rem}.fly{max-width:26rem}}
 .purpose .lede{font-size:1.35rem;max-width:48ch}
 .edu{font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;color:var(--ink-soft);margin:0}
+.brief{padding-block:3rem;border-bottom:3px double var(--rule)}
+.brief h2{font-size:clamp(1.6rem,3.2vw,2.2rem);margin-bottom:.4rem}
+.brief ol{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:0;border-top:1px solid var(--rule)}
+.brief li{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.8rem;padding:1rem 0;border-bottom:1px solid var(--rule)}
+.brief .n{font-family:var(--display);font-size:1.5rem;color:var(--brass);line-height:1.2}
+.brief li p{margin:0;max-width:74ch}
+.brief li b{font-family:var(--display);font-weight:500;font-size:1.15rem}
+.brief .src{display:block;font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;color:var(--ink-soft);margin-top:.3rem}
+.brief .thesis{color:var(--seal);font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;margin-left:.4rem}
 footer{padding-block:2.5rem 3rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;color:var(--ink-soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
 
@@ -201,6 +210,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
       </table>
       <div class="note">Every debit has its credit. The question is who holds it.</div>
     </div>
+  </div>
+
+  <div class="brief" id="brief">
+    <span class="eyebrow">How the ledger above is read</span>
+    <h2>The argument in brief</h2>
+    <ol>
+      <li><span class="n">1</span><p><b>Money is created as credit.</b> When a bank lends, it creates a loan and a deposit at the same moment: an asset and a liability, equal and opposite.<span class="src">Bank of England, 2014</span></p></li>
+      <li><span class="n">2</span><p><b>Every credit has its debit.</b> In double entry, no obligation exists without a matching claim somewhere on the ledger.<span class="src">Mitchell Innes, 1913</span></p></li>
+      <li><span class="n">3</span><p><b>Set-off balances them, kind for kind.</b> Where two parties owe each other mutual debts in the same right, one is set against the other and only the balance is due. Mutuality is the test: the same parties, the same capacity, like for like.<span class="src">Justinian, Digest 16.2 · Corporations Act s 553C</span></p></li>
+      <li><span class="n">4</span><p><b>The question this work asks.</b><span class="thesis">Thesis</span> For every obligation recorded against an estate, who holds the originating credit in equity? Equity acts in personam: it binds the conscience of whoever holds that credit, whatever the legal title says.</p></li>
+      <li><span class="n">5</span><p><b>The argument.</b><span class="thesis">Thesis</span> This work argues that the estate stands on both sides of its own account: as the party recorded as owing at law, and as the origin of the credit in equity. Where mutuality holds, compensatio sets one against the other, kind for kind, and the account returns to balance: $0 by mutual set-off.</p></li>
+    </ol>
   </div>
 
   <div class="purpose">
@@ -462,7 +483,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
 <script>
 /* Chapter grid. To put a chapter on sale, add its title and Gumroad link below. */
 var CHAPTERS = [
-  /* {t:"Chapter title", url:"https://marktucker.gumroad.com/l/XXXX"}, */
+  /* {t:"Chapter title", url:"https://marktuckertrustee.gumroad.com/l/XXXX"}, */
 ];
 (function(){
   var grid=document.getElementById('chapters');
