@@ -52,8 +52,8 @@ p{max-width:var(--measure);margin:0 0 1rem}
 .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--seal);margin-bottom:.9rem;display:block}
 
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3rem;padding-block:5rem 4.5rem;border-bottom:3px double var(--rule);align-items:end}
-.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);letter-spacing:-.01em}
-.hero h1 em{font-style:italic;color:var(--seal)}
+.hero h1{font-size:clamp(1.5rem,3.4vw,2.6rem);letter-spacing:-.01em;white-space:nowrap;text-wrap:nowrap}
+.hero h1 em{font-style:italic;color:var(--seal);display:block}
 .hero .lede{margin-top:1.5rem}
 .cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
 .btn{display:inline-block;font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:.85rem 1.2rem;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
@@ -188,6 +188,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
   .folio{display:flex;align-items:baseline;gap:.8rem;margin-bottom:1rem;padding-top:0}
   .folio b{font-size:1.6rem;margin:0}
   .hero{grid-template-columns:minmax(0,1fr);padding-block:3rem;gap:2.2rem}
+  .hero h1{font-size:clamp(1.5rem,5.6vw,2.6rem)}
   .talk{grid-template-columns:minmax(0,1fr)}
   .genres li{grid-template-columns:minmax(0,1fr)}
   .path li{grid-template-columns:2.2rem minmax(0,1fr)}
