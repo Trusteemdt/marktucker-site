@@ -122,15 +122,18 @@ ol.toc li::marker{font-family:var(--mono);font-size:.78rem;color:var(--brass)}
 .genres strong{font-family:var(--display);font-weight:500;font-size:1.3rem}
 .genres span{color:var(--ink-soft)}
 
-/* Sources: reference material, kept compact so the list can grow */
-#sources{padding-block:2.8rem}
-#sources .folio b{font-size:1.6rem}
-#sources h2{font-size:clamp(1.3rem,2.4vw,1.7rem);margin-bottom:.7rem}
-#sources .lede{font-size:.98rem}
-#sources p{font-size:.95rem;margin-bottom:.7rem}
-#sources .genres{margin-top:.9rem}
-#sources .genres li{padding:.6rem 0;font-size:.9rem;line-height:1.5}
-#sources .genres strong{font-size:1rem}
+/* Sources: reference material at the foot of the page, kept small so the list can grow */
+#sources{padding-block:1.6rem;border-bottom:0}
+#sources .folio{font-size:.66rem}
+#sources .folio b{font-size:1.2rem}
+#sources h2{font-size:1.05rem;margin-bottom:.5rem}
+#sources .eyebrow{font-size:.66rem;margin-bottom:.5rem}
+#sources .lede{font-size:.82rem;line-height:1.5}
+#sources p{font-size:.8rem;line-height:1.5;margin-bottom:.5rem}
+#sources .genres{margin-top:.6rem}
+#sources .genres li{padding:.35rem 0;font-size:.76rem;line-height:1.45}
+#sources .genres strong{font-size:.84rem}
+@media (min-width:761px){#sources .genres li{grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:.2rem 1.5rem}}
 .talk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,16rem);gap:2rem;margin-top:1.5rem;padding:1.5rem;background:var(--paper-2)}
 .talk dl{margin:0;font-family:var(--mono);font-size:.82rem;display:grid;gap:.8rem}
 .talk dt{color:var(--ink-soft);text-transform:uppercase;letter-spacing:.12em;font-size:.7rem}
@@ -192,8 +195,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
       <li><a href="#treatise">Treatise</a></li>
       <li><a href="#books">Books</a></li>
       <li><a href="#writing">Writing</a></li>
-      <li><a href="#sources">Sources</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#sources">Sources</a></li>
     </ul></nav>
   </div>
 </header>
@@ -445,31 +448,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
     </div>
   </section>
 
-  <section id="sources">
-    <div class="folio"><b>vi</b>Sources</div>
-    <div class="col">
-      <span class="eyebrow">Method &amp; sources</span>
-      <h2>The sources behind the work</h2>
-      <p class="lede">This is historical and analytical research into how money, law and the institutions that manage them came to be. It works within the law as it stands: equity follows the law, and came to fulfil it, not to replace it.</p>
-      <p>The argument stands on recognised sources, and you can read every one of them yourself:</p>
-      <ul class="genres">
-        <li><strong>Money is created as credit</strong><span>McLeay, Radia &amp; Thomas, <i>Money creation in the modern economy</i>, Bank of England Quarterly Bulletin, 2014 Q1.</span></li>
-        <li><strong>The credit theory of money</strong><span>A. Mitchell Innes, <i>What is Money?</i>, Banking Law Journal, 1913.</span></li>
-        <li><strong>Real wealth and debt</strong><span>Frederick Soddy, <i>Wealth, Virtual Wealth and Debt</i>, 1926: real wealth decays; debt compounds.</span></li>
-        <li><strong>Compensatio, Roman set-off</strong><span>Justinian, <i>Digest</i>, book 16, title 2, <i>De compensationibus</i>. Gaius, <i>Institutes</i> 2.12–14 (incorporeal things) and 4.61 (compensatio in the good-faith actions).</span></li>
-        <li><strong>Compensation by operation of law</strong><span>John Bouvier, <i>A Law Dictionary</i> (1856), "Compensation": "even unknown to the debtors the two debts are reciprocally extinguished, as soon as they exist simultaneously." Citing the Civil Code of Louisiana, arts 2203–2208, and Pothier on Obligations.</span></li>
-        <li><strong>Equity and its maxims</strong><span>F. W. Maitland, <i>Equity</i>, lectures published 1909.</span></li>
-        <li><strong>The resulting trust</strong><span><i>Dyer v Dyer</i> (1788) 2 Cox Eq Cas 92: the beneficial interest follows the party who provides the consideration.</span></li>
-        <li><strong>Equitable set-off</strong><span><i>Hanak v Green</i> [1958] 2 QB 9: a cross-claim that impeaches the title to the legal demand.</span></li>
-        <li><strong>The end of gold</strong><span><i>Perry v United States</i>, 294 US 330 (1935): the gold-clause promise was broken, and no damages were awarded.</span></li>
-        <li><strong>The Law Merchant</strong><span>W. S. Holdsworth, <i>A History of English Law</i>.</span></li>
-        <li><strong>The international layer</strong><span>Bank for International Settlements, <i>Basel III: international regulatory framework for banks</i>.</span></li>
-      </ul>
-    </div>
-  </section>
-
   <section id="about">
-    <div class="folio"><b>vii</b>About</div>
+    <div class="folio"><b>vi</b>About</div>
     <div class="col">
       <span class="eyebrow">The author</span>
       <h2>Forty years of research, written from the road and desk</h2>
@@ -495,13 +475,41 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
   </section>
 
   <section id="contact">
-    <div class="folio"><b>viii</b>Contact</div>
+    <div class="folio"><b>vii</b>Contact</div>
     <div class="col">
       <span class="eyebrow">Talks, bookings and correspondence</span>
       <h2>Write to Mark</h2>
       <p>For talk bookings, chapter enquiries and professional correspondence.</p>
       <div class="addr"><code id="addr">mark@marktucker.com.au</code><button class="btn ghost" type="button" id="copy">Copy address</button></div>
       <p class="formnote" id="copynote" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="folio"><b>viii</b>Sources</div>
+    <div class="col">
+      <span class="eyebrow">Method &amp; sources</span>
+      <h2>The sources behind the work</h2>
+      <p class="lede">This is historical and analytical research into how money, law and the institutions that manage them came to be. It works within the law as it stands: equity follows the law, and came to fulfil it, not to replace it.</p>
+      <p>The argument stands on recognised sources, and you can read every one of them yourself:</p>
+      <ul class="genres">
+        <li><strong>Money is created as credit</strong><span>McLeay, Radia &amp; Thomas, <i>Money creation in the modern economy</i>, Bank of England Quarterly Bulletin, 2014 Q1.</span></li>
+        <li><strong>The credit theory of money</strong><span>A. Mitchell Innes, <i>What is Money?</i>, Banking Law Journal, 1913.</span></li>
+        <li><strong>Real wealth and debt</strong><span>Frederick Soddy, <i>Wealth, Virtual Wealth and Debt</i>, 1926: real wealth decays; debt compounds.</span></li>
+        <li><strong>Compensatio, Roman set-off</strong><span>Justinian, <i>Digest</i>, book 16, title 2, <i>De compensationibus</i>. Gaius, <i>Institutes</i> 2.12–14 (incorporeal things) and 4.61 (compensatio in the good-faith actions).</span></li>
+        <li><strong>Compensation by operation of law</strong><span>John Bouvier, <i>A Law Dictionary</i> (1856), "Compensation": "even unknown to the debtors the two debts are reciprocally extinguished, as soon as they exist simultaneously." Citing the Civil Code of Louisiana, arts 2203–2208, and Pothier on Obligations.</span></li>
+        <li><strong>Set-off in insolvency</strong><span><i>Corporations Act 2001</i> (Cth) s 553C: mutual debts and credits are set off and only the balance is provable.</span></li>
+        <li><strong>Equity and its maxims</strong><span>F. W. Maitland, <i>Equity</i>, lectures published 1909.</span></li>
+        <li><strong>Equity prevails over law</strong><span><i>Supreme Court of Judicature Act 1873</i> (UK) s 25(11): where law and equity conflict, equity prevails.</span></li>
+        <li><strong>The resulting trust</strong><span><i>Dyer v Dyer</i> (1788) 2 Cox Eq Cas 92: the beneficial interest follows the party who provides the consideration.</span></li>
+        <li><strong>The orthodox opposing case</strong><span><i>Foley v Hill</i> (1848) 2 HL Cas 28: money paid to a banker becomes the banker's, and the customer is a creditor. The case this work has to meet.</span></li>
+        <li><strong>Equitable set-off</strong><span><i>Hanak v Green</i> [1958] 2 QB 9: a cross-claim that impeaches the title to the legal demand.</span></li>
+        <li><strong>Silence is not acceptance</strong><span><i>Felthouse v Bindley</i> (1862) 11 CB (NS) 869: at law, silence does not amount to acceptance.</span></li>
+        <li><strong>Acquiescence in equity</strong><span><i>Ramsden v Dyson</i> (1866) LR 1 HL 129: standing by binds where there is a duty to speak. <i>Waltons Stores (Interstate) Ltd v Maher</i> (1988) 164 CLR 387: silence with knowledge, reliance and detriment founds an equitable estoppel.</span></li>
+        <li><strong>The end of gold</strong><span><i>Perry v United States</i>, 294 US 330 (1935): the gold-clause promise was broken, and no damages were awarded.</span></li>
+        <li><strong>The Law Merchant</strong><span>W. S. Holdsworth, <i>A History of English Law</i>.</span></li>
+        <li><strong>The international layer</strong><span>Bank for International Settlements, <i>Basel III: international regulatory framework for banks</i>.</span></li>
+      </ul>
     </div>
   </section>
 
