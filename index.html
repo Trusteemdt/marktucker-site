@@ -150,9 +150,11 @@ ol.toc li::marker{font-family:var(--mono);font-size:.78rem;color:var(--brass)}
 .portrait.small figcaption{font-style:italic;font-family:var(--body);font-size:.86rem;letter-spacing:0}
 @media (max-width:560px){.portraits{float:none;width:100%;max-width:340px;margin:0 0 1.4rem}.portrait.small{width:55%;margin-left:0}}
 .purpose{padding-block:2rem .8rem;border-bottom:3px double var(--rule);max-width:none;display:flow-root}
-.flybox{float:right;width:min(30rem,46%);margin:20mm 1.7rem .6rem 2.5rem}
+.ptop{display:grid;grid-template-columns:minmax(0,1fr) min(30rem,46%);gap:0 2.5rem;align-items:center}
+.ptext{order:1;min-width:0}
+.flybox{order:2;width:100%;margin:0}
 .fly{display:block;width:100%;height:auto}
-@media (max-width:760px){.flybox{float:none;width:100%;max-width:26rem;margin:0 auto 1.4rem}}
+@media (max-width:760px){.ptop{grid-template-columns:minmax(0,1fr)}.flybox{order:0;max-width:26rem;margin:0 auto 1.4rem}}
 .purpose .kicker{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.25;color:var(--ink);max-width:none;margin:0 0 .7rem}
 .purpose .lede{font-size:1.1rem;line-height:1.6;max-width:none}
 .whybuy{clear:both;margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--rule)}
@@ -261,6 +263,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
   </div>
 
   <div class="purpose">
+    <div class="ptop">
     <div class="flybox"><svg class="fly" xmlns="http://www.w3.org/2000/svg" viewBox="50 60 1100 720" role="img" aria-label="A butterfly. Left wing: this is the economics we have all been taught. Right wing: this is the economics rarely taught.">
   <defs>
     <g id="w">
@@ -284,10 +287,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
     <text x="390" y="575">THE LEGAL SIDE</text><text x="810" y="575">THE BENEFICIAL SIDE</text>
   </g>
 <rect x="455" y="372" width="290" height="96" rx="8" style="fill:var(--paper);stroke:var(--brass)" stroke-width="2"/><g text-anchor="middle" style="fill:var(--brass)"><text x="600" y="418" font-family="Bodoni Moda, Didot, Georgia, serif" font-weight="500" font-size="44">$0</text><text x="600" y="452" font-family="IBM Plex Mono, Menlo, monospace" font-size="22" letter-spacing="1">by mutual set-off</text></g></svg></div>
+    <div class="ptext">
     <span class="eyebrow">Why this site</span>
     <p class="kicker">Everything keeps an account. Money does, law does, a star does, a life does.</p>
     <p class="lede">This site follows one principle: every account must be brought back to balance, through money and banking, equity and trusts, the history of a country, and the physics and conscience beneath them. One idea, traced across disciplines that are usually kept apart.</p>
     <p class="openq"><span class="eyebrow" style="margin-bottom:.4rem">The Questions</span>At the end of it, sizeable questions hang over the economics we have all been taught. Can it be reconciled? If money is only a promise, recorded and documented as a contractual obligation, what are those folding bits of plastic and paper in your wallet? Have I ever actually been paid? And many other questions follow.</p>
+    </div>
+    </div>
     <div class="whybuy">
       <span class="eyebrow">Why would you buy it?</span>
       <ul>
