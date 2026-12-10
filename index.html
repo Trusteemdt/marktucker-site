@@ -353,7 +353,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
       <ol class="path" aria-label="The reading path">
         <li><span class="step">I</span><span><strong>The essay</strong><span class="d">From space to equity: money, the pyramids and the still point.</span></span><span class="tag">Free</span></li>
         <li><span class="step">II</span><span><strong>The compensatio talk</strong><span class="d">The remedy, explained in a room, with questions.</span></span><span class="tag">Ticketed</span></li>
-        <li><span class="step">III</span><span><strong>The treatise</strong><span class="d">Twenty-three chapters, bought one at a time.</span></span><span class="tag">$12.95 / chapter</span></li>
+        <li><span class="step">III</span><span><strong>The treatise</strong><span class="d">A free introduction and twenty-three chapters, bought one at a time.</span></span><span class="tag">$12.95 / chapter</span></li>
         <li><span class="step">IV</span><span><strong>The books</strong><span class="d">The argument carried to the general reader.</span></span><span class="tag">Series</span></li>
       </ol>
     </div>
@@ -387,8 +387,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
     <div class="col">
       <span class="eyebrow">A Remedy Through Time · the full framework</span>
       <h2>The Remedy Hidden Through Time</h2>
-      <p class="lede">The complete work in twenty-three chapters: estate, equity, the Law Merchant and the architecture of money, from Roman law to Basel.</p>
-      <p>Each chapter is sold on its own as a PDF, so you can begin wherever your question lies. Chapters are released in turn; the mailing list hears first.</p>
+      <p class="lede">The complete work in twenty-three chapters and a free introduction: estate, equity, the Law Merchant and the architecture of money, from Roman law to Basel.</p>
+      <p>Each chapter is sold on its own as a PDF, so you can begin wherever your question lies. The introduction is free. Chapters are released in turn; the mailing list hears first.</p>
 
       <div class="chapters" id="chapters" aria-label="Chapters"></div>
 
@@ -544,19 +544,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
 <footer><div class="wrap"><span>© 2026 Mark Tucker · marktucker.com.au · For education only, not legal, financial or tax advice</span><span>A Remedy Through Time</span></div></footer>
 
 <script>
-/* Chapter grid. To put a chapter on sale, add its title and Gumroad link below. */
+/* Chapter grid. Index 0 is the free introduction; 1 to 23 are the paid chapters. To put a chapter on sale, add its title and Gumroad link below. */
 var CHAPTERS = [
-  /* {t:"Chapter title", url:"https://marktuckertrustee.gumroad.com/l/XXXX"}, */
+  {t:"The Remedy Hidden Through Time: Introduction", url:"https://marktuckertrustee.gumroad.com/l/nrnix", free:true}
+  /* , {t:"Chapter title", url:"https://marktuckertrustee.gumroad.com/l/XXXX"}, */
 ];
 (function(){
   var grid=document.getElementById('chapters');
-  for(var i=1;i<=23;i++){
-    var c=CHAPTERS[i-1]||{};
+  for(var i=0;i<=23;i++){
+    var c=CHAPTERS[i]||{};
     var d=document.createElement('div');d.className='ch';
     var no='CHAPTER '+(i<10?'0':'')+i;
     var title=c.t||'Title and abstract to come';
-    var buy=c.url?'<a href="'+c.url+'" target="_blank" rel="noopener">Buy</a>':'<span class="soon">Coming soon</span>';
-    d.innerHTML='<span class="no">'+no+'</span><span class="t">'+title+'</span><span class="row"><span>$12.95 AUD</span>'+buy+'</span>';
+    var label=c.free?'Free':'$12.95 AUD';
+    var buy=c.url?'<a href="'+c.url+'" target="_blank" rel="noopener">'+(c.free?'Download':'Buy')+'</a>':'<span class="soon">Coming soon</span>';
+    d.innerHTML='<span class="no">'+no+'</span><span class="t">'+title+'</span><span class="row"><span>'+label+'</span>'+buy+'</span>';
     grid.appendChild(d);
   }
   var c=document.getElementById('copy'),cn=document.getElementById('copynote');
