@@ -104,6 +104,11 @@ blockquote cite{display:block;font-family:var(--mono);font-style:normal;font-siz
 .ch .row{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:.8rem}
 .ch .row a{text-decoration:none;border-bottom:1px solid var(--seal);color:var(--seal)}
 .ch .row .soon{color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em;font-size:.7rem}
+.ch{position:relative}
+.ch .tip{position:absolute;left:0;right:0;bottom:calc(100% + 8px);z-index:6;padding:.75rem .9rem;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:.88rem;line-height:1.45;font-style:normal;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+.ch .tip:after{content:"";position:absolute;left:1.4rem;top:100%;border:7px solid transparent;border-top-color:var(--ink)}
+.ch:hover .tip,.ch:focus .tip,.ch:focus-within .tip,.ch.open .tip{opacity:1;visibility:visible;transform:none}
+.ch[tabindex]{cursor:help;outline-offset:-2px}
 .bundle{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;padding:1.2rem;border:1px solid var(--ink)}
 .bundle .price{font-family:var(--display);font-size:2rem}
 .bundle .price small{font-family:var(--mono);font-size:.75rem;color:var(--ink-soft);letter-spacing:.08em;margin-left:.4rem}
@@ -546,8 +551,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
 <script>
 /* Chapter grid. Index 0 is the free introduction; 1 to 23 are the paid chapters. To put a chapter on sale, add its title and Gumroad link below. */
 var CHAPTERS = [
-  {t:"The Remedy Hidden Through Time: Introduction", url:"https://marktuckertrustee.gumroad.com/l/nrnix", free:true}
-  /* , {t:"Chapter title", url:"https://marktuckertrustee.gumroad.com/l/XXXX"}, */
+  {t:"The Remedy Hidden Through Time: Introduction", url:"https://marktuckertrustee.gumroad.com/l/nrnix", free:true,
+   s:"How dishonour becomes collateral, where a bank's credit really comes from, and the remedy that runs the sequence in reverse."}
+  /* , {t:"Chapter title", s:"A few words on the chapter.", url:"https://marktuckertrustee.gumroad.com/l/XXXX"}, */
 ];
 (function(){
   var grid=document.getElementById('chapters');
@@ -557,8 +563,10 @@ var CHAPTERS = [
     var no='CHAPTER '+(i<10?'0':'')+i;
     var title=c.t||'Title and abstract to come';
     var label=c.free?'Free':'$12.95 AUD';
+    var tip=c.s?'<span class="tip" role="tooltip">'+c.s+'</span>':'';
+    if(c.s){d.tabIndex=0;d.addEventListener('click',function(e){if(e.target.tagName!=='A'){var o=this.classList.contains('open');[].forEach.call(document.querySelectorAll('.ch.open'),function(n){n.classList.remove('open')});if(!o)this.classList.add('open');}});}
     var buy=c.url?'<a href="'+c.url+'" target="_blank" rel="noopener">'+(c.free?'Download':'Buy')+'</a>':'<span class="soon">Coming soon</span>';
-    d.innerHTML='<span class="no">'+no+'</span><span class="t">'+title+'</span><span class="row"><span>'+label+'</span>'+buy+'</span>';
+    d.innerHTML='<span class="no">'+no+'</span><span class="t">'+title+'</span><span class="row"><span>'+label+'</span>'+buy+'</span>'+tip;
     grid.appendChild(d);
   }
   var c=document.getElementById('copy'),cn=document.getElementById('copynote');
