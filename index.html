@@ -36,7 +36,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
 header.mast{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
 .mast .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between;padding-block:.8rem}
-.name{font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:.01em;text-decoration:none;display:inline-flex;align-items:baseline;gap:.5rem}
+.name{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1;letter-spacing:.01em;text-decoration:none;display:inline-block}
+.name .cap{font-size:2.4rem}
 .name:hover{color:var(--seal)}
 .mt{font-family:var(--display);font-weight:700;font-size:2.4rem;line-height:1;color:var(--seal);text-decoration:none}
 .mt:hover{color:var(--ink)}
@@ -236,7 +237,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
 <header class="mast">
   <div class="wrap">
     <a class="mt" href="#top" aria-label="Mark Tucker, back to top">MT</a>
-    <a class="name" href="#top">Mark Tucker</a>
+    <a class="name" href="#top"><span class="cap">M</span>ark <span class="cap">T</span>ucker</a>
     <nav aria-label="Sections"><ul>
       <li><a href="#essay">The Essay</a></li>
       <li><a href="#talks">Talks &amp; Events</a></li>
