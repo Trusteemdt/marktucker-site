@@ -51,7 +51,7 @@ p{max-width:var(--measure);margin:0 0 1rem}
 .lede{font-size:1.2rem;color:var(--ink-soft)}
 .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--seal);margin-bottom:.9rem;display:block}
 
-.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3rem;padding-block:3rem 4.5rem;border-bottom:3px double var(--rule);align-items:start}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3rem;padding-block:5rem 4.5rem;border-bottom:3px double var(--rule);align-items:end}
 .hero h1{font-size:clamp(2rem,6.6vw,4.9rem);letter-spacing:-.01em}
 .hero h1 .ln{display:block;white-space:nowrap}
 .hero h1 em{font-style:italic;color:var(--seal);display:block;margin-top:.15em}
@@ -63,7 +63,7 @@ p{max-width:var(--measure);margin:0 0 1rem}
 .btn[aria-disabled="true"]{opacity:.55;cursor:default}
 .btn[aria-disabled="true"]:hover{background:var(--ink);border-color:var(--ink)}
 
-.adv{max-width:25rem;margin:0 0 3rem;border:1px solid var(--ink);background:var(--card);padding:1.6rem 1.7rem 1.7rem}
+.adv{max-width:25rem;width:100%;margin:0;border:1px solid var(--ink);background:var(--card);padding:1.6rem 1.7rem 1.7rem}
 .adv-cap{font-family:var(--mono);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--seal);padding-bottom:1rem}
 .adv-hd{font-family:var(--display);font-weight:500;font-size:1.55rem;line-height:1.2;color:var(--seal);margin:0 0 1rem;position:relative;cursor:help;outline-offset:3px}
 .adv-tip{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:6;padding:.8rem .95rem;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:.9rem;line-height:1.5;font-weight:400;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
@@ -229,6 +229,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
 
   <div class="hero">
     <div>
+      <span class="eyebrow">A Remedy Through Time</span>
+      <h1><span class="ln">Consideration</span><span class="ln">was tendered.</span><em><span class="ln">Substance</span><span class="ln">was withheld.</span></em></h1>
+      <p class="lede">Forty years of research into money, equity and the estate, written for anyone willing to look beneath the surface. Who are we as conscious beings, and what is our place amongst the cosmos? … I dive deep into how modern money is created as credit: a promise recorded on both sides of a ledger, equal and opposite. The Bank of England said as much in 2014, and so much more…</p>
+      <p class="lede" style="color:var(--ink)">You were told the legal side. <em>But what of the living side?</em> Consciousness keeps a ledger too.</p>
+      <p class="edu" style="margin-top:1.2rem">This work operates within equity and the Law Merchant, not against statute.</p>
+      <div class="cta">
+        <a class="btn" href="#essay">Read the free essay</a>
+        <a class="btn ghost" href="#treatise">The treatise</a>
+      </div>
+    </div>
       <aside class="adv" aria-label="Trust advisory">
         <div class="adv-cap">Trust Advisory &middot; By Appointment</div>
         <h2 class="adv-hd" tabindex="0">A Trustee in Equity (Fact), Trustee of Last Resort, and Trust Protector by appointment.
@@ -242,16 +252,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
         <div class="adv-note">Anywhere in the world, by appointment. I hold no client money.</div>
         <a class="btn" href="https://marktucker.au">Find out more</a>
       </aside>
-      <span class="eyebrow">A Remedy Through Time</span>
-      <h1><span class="ln">Consideration</span><span class="ln">was tendered.</span><em><span class="ln">Substance</span><span class="ln">was withheld.</span></em></h1>
-      <p class="lede">Forty years of research into money, equity and the estate, written for anyone willing to look beneath the surface. Who are we as conscious beings, and what is our place amongst the cosmos? … I dive deep into how modern money is created as credit: a promise recorded on both sides of a ledger, equal and opposite. The Bank of England said as much in 2014, and so much more…</p>
-      <p class="lede" style="color:var(--ink)">You were told the legal side. <em>But what of the living side?</em> Consciousness keeps a ledger too.</p>
-      <p class="edu" style="margin-top:1.2rem">This work operates within equity and the Law Merchant, not against statute.</p>
-      <div class="cta">
-        <a class="btn" href="#essay">Read the free essay</a>
-        <a class="btn ghost" href="#treatise">The treatise</a>
-      </div>
-    </div>
   </div>
 
   <div class="brief" id="brief">
