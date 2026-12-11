@@ -214,6 +214,10 @@ ol.toc li::marker{font-family:var(--mono);font-size:.78rem;color:var(--brass)}
 .brief > p{max-width:74ch;margin-top:1.2rem}
 footer{padding-block:2.5rem 3rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;color:var(--ink-soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+footer .credit{margin-top:1.2rem;justify-content:flex-start}
+footer .credit a{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none}
+footer .credit a:hover span{color:var(--seal)}
+footer .credit img{display:block;height:2rem;width:auto}
 
 @media (max-width:760px){
   section{grid-template-columns:minmax(0,1fr);padding-block:3.2rem}
@@ -583,7 +587,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
 
 </main>
 
-<footer><div class="wrap"><span>© 2026 Mark Tucker · marktucker.com.au · For education only, not legal, financial or tax advice</span><span>A Remedy Through Time</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Mark Tucker · marktucker.com.au · For education only, not legal, financial or tax advice</span><span>A Remedy Through Time</span></div><div class="wrap credit"><a href="https://thedigitalfootprint.com.au" rel="noopener"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACcAAABACAMAAACujJ7lAAAASFBMVEUBAAANBAHhTyGaNRZtEAZfIQ1kIg5gIQ2TMxXuXyD9AQCZNRUwEAeWNBW7QRusTgovEAb//wD/ijn/1mbDQx1qagC/QhvIRh1dTfT8AAAAGHRSTlMA+PbiEOKeXKUTASCqV+4KWwEOBlACoZBzQ7rWAAADDUlEQVR42oVW63qrMAxL4sS5A93tvP+bHtmBAl1h/Fi/Lqpt2bKIMc9nLpGom9n88RTTnXPmcQPx36a1bH6c+/dXtGC7xOv5JvHsudZuo2HX+TpUNok4G2urqR+2VVT6FvZI5Gz7DJYNB2ttvuIpOBt9SIKy1hv/FsbO/yNk7QN2gTPROW/IUeAVV9/iPDkXgeNAA2Y/35YXgUvJEYc1XLvqsHOAkqX7tBG4EJCUB92LRmeWYEEeYsF9XEiAIRIcA6WE8zNreZh8pjGIImLiU3HHOpfk3KQ0G8ds9tmW+kPpEE/oBv410/qiWqYJedc85ZhScYepEU3vetFRUDK5tVFmJmLHv1pbuVVifNgw+CgunCXiTRz9rrb1HKMcflJILqBtJxFro3oW6fpAsXghTC41PnSrmDwmnUKYoyWnAU2gKZked6BHvtH5lFEA+laNeXjCRKSS58SKmVdcxMSRjWRXY1KhxuNoP+02SaCMxzFwkdFpY5o9kGkbMAGTJA4Eg8RTrE2UvAWMW7zgaMFcQNsbUSDHw6ZthFOymP4EIgkdpwQJcj2uhjZaBU6BkI6kwE5BJqklbRV6fIVs8UDA2AvtoEh64iS4uO/Dl+6CVOk0HnII4SW/7mTllbTiUHoQBflBcW8NEmX9pywGq/kJ39peveVb/nxwWHHDOXg1oXgUmMgkSzxe9DuIr7UciKzIaiF47cssu7mZxgvOSxB2pEkqEhNdeCTDpHQ/CywGAx69OnkufgN2kBXl3TsG7nXxuEFYgdaV80mt6NQ+fNYF608ThbibkTI5vBK8aku0J2Tn/dU26RB3WG5KXhh2P+9uYvi0SVmLXURJOChvLewp/M4yMj6dldmf/QDi8TraeP0iHrL/WGSgyfeLFx42Rg19kbQws17KXbivRRR/nXbbyqo6esPx7FZWxu6Yy9VdYXOXL5EbRV+ucH7dH9bFzZfx4mYumKW/LG7DheED5brL84gmLPzdrUeGG0hx0d9cjsR2xdFkffzdLQoWodudfLm9Q4EKTO8u5z46GdiBxH9fHhcGYD37SgAAAABJRU5ErkJggg==" alt="The Digital Footprint" width="20" height="32"><span>Site developed by The Digital Footprint, for all your digital needs.</span></a></div></footer>
 
 <script>
 /* Chapter grid. Index 0 is the free introduction; 1 to 23 are the paid chapters. To put a chapter on sale, add its title and Gumroad link below. Add s:"..." to give a card a hover synopsis. */
