@@ -213,13 +213,12 @@ ol.toc li::marker{font-family:var(--mono);font-size:.78rem;color:var(--brass)}
 .brief > p{max-width:74ch;margin-top:1.2rem}
 footer{padding-block:2.5rem 3rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;color:var(--ink-soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
-footer .foot{display:flex;align-items:center;justify-content:space-between;gap:1.5rem 2rem}
-footer .ft{flex:1;min-width:0;margin:0;max-width:none;text-align:center;font-size:.66rem;letter-spacing:.02em;line-height:1.7}
+footer .foot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem}
+footer .ft{margin:0;max-width:none;text-align:center;font-size:.66rem;letter-spacing:.02em;line-height:1.7}
 footer .ft a{text-decoration:none}
 footer .ft a:hover{color:var(--seal)}
 footer .flogo{display:block;flex:none}
 footer .flogo img{display:block;height:170px;width:auto}
-@media (max-width:760px){footer .foot{flex-direction:column-reverse}}
 
 @media (max-width:760px){
   section{grid-template-columns:minmax(0,1fr);padding-block:3.2rem}
@@ -589,7 +588,7 @@ footer .flogo img{display:block;height:170px;width:auto}
 
 </main>
 
-<footer><div class="wrap foot"><p class="ft">© 2026 Mark Tucker · marktucker.com.au · A Remedy Through Time · <a href="https://thedigitalfootprint.com.au" rel="noopener">Site developed by The Digital Footprint, for all your digital needs.</a></p><a class="flogo" href="https://thedigitalfootprint.com.au" rel="noopener" aria-label="The Digital Footprint"><img id="logo-img" alt="The Digital Footprint" width="129" height="213"></a></div></footer>
+<footer><div class="wrap foot"><p class="ft">(© 2026 Mark Tucker · marktucker.com.au · A Remedy Through Time)<br><a href="https://thedigitalfootprint.com.au" rel="noopener">Site developed by The Digital Footprint, for all your digital needs.</a></p><a class="flogo" href="https://thedigitalfootprint.com.au" rel="noopener" aria-label="The Digital Footprint"><img id="logo-img" alt="The Digital Footprint" width="129" height="213"></a></div></footer>
 
 <script>(function(){function L(f,m,cb){fetch(f).then(function(r){return r.text()}).then(function(t){cb('data:'+m+';base64,'+t.trim())}).catch(function(){})}
 L('img/card.b64','image/jpeg',function(u){document.getElementById('card-img').src=u});
