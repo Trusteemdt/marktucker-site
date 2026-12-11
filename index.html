@@ -68,8 +68,9 @@ p{max-width:var(--measure);margin:0 0 1rem}
 .adv-hd{font-family:var(--display);font-weight:500;font-size:1.55rem;line-height:1.2;color:var(--seal);margin:0 0 1rem;position:relative;cursor:help;outline-offset:3px}
 .adv-tip{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:6;padding:.8rem .95rem;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:.9rem;line-height:1.5;font-weight:400;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
 .adv-tip:after{content:"";position:absolute;left:1.4rem;bottom:100%;border:7px solid transparent;border-bottom-color:var(--ink)}
-.adv-hd:hover .adv-tip,.adv-hd:focus .adv-tip,.adv-hd.open .adv-tip{opacity:1;visibility:visible;transform:none}
-.adv-o{padding:.55rem 0}
+.adv-hd:hover .adv-tip,.adv-hd:focus .adv-tip,.adv-hd.open .adv-tip,.adv-o:hover .adv-tip,.adv-o:focus .adv-tip,.adv-o.open .adv-tip{opacity:1;visibility:visible;transform:none}
+.adv-o{padding:.55rem 0;position:relative;cursor:help;outline-offset:3px}
+.adv-o .adv-tip{top:calc(100% - 4px)}
 .adv-h{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
 .adv-h b{font-family:var(--display);font-weight:500;font-size:1.2rem;line-height:1.2;color:var(--seal)}
 .adv-h i{font-family:var(--mono);font-style:normal;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--seal);white-space:nowrap}
@@ -242,14 +243,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
       <aside class="adv" aria-label="Trust advisory">
         <div class="adv-cap">Trust Advisory &middot; By Appointment</div>
         <h2 class="adv-hd" tabindex="0">A Trustee in Equity (Fact), Trustee of Last Resort, and Trust Protector by appointment.
-          <span class="adv-tip" role="tooltip">Three offices, written into the deed and held by one independent person. As Trustee in Equity I hold office and act in fact, bound in equity to carry out the trust. As Trustee of Last Resort I stand ready to step in if the trustee dies, resigns or cannot act. As Trust Protector I sit outside the trustee and the beneficiaries as the check. Private Secretarial keeps the structure and its record in order year to year, including your digital footprint and web design. I hold no client money, and your own lawyers give the legal advice.</span>
+          <span class="adv-tip" role="tooltip">Three offices, written into the deed and held by one independent person. As Trustee in Equity I hold office and act in fact, bound in equity to carry out the trust. As Trustee of Last Resort I stand ready to step in if the trustee dies, resigns or cannot act. As Trust Protector I sit outside the trustee and the beneficiaries as the check. Private Secretarial keeps the structure and its record in order year to year, including your digital footprint and web design. Your own lawyers give the legal advice.</span>
         </h2>
-        <div class="adv-o"><div class="adv-h"><b>Trustee in Equity (Fact)</b><i>the office</i></div><p>Holds office under the deed and acts in fact, bound in equity to carry out the trust.</p></div>
-        <div class="adv-o"><div class="adv-h"><b>Trustee of Last Resort</b><i>the standby</i></div><p>Steps in when no one else can or will, so the trust is never left without someone to act.</p></div>
-        <div class="adv-o"><div class="adv-h"><b>Trust Protector</b><i>the check</i></div><p>The independent office written into the deed, outside the trustee and the beneficiaries.</p></div>
-        <div class="adv-o"><div class="adv-h"><b>Estate, Trust, &amp; Structure Advisory</b><i>the review</i></div><p>Your estate, trust and structure reviewed and explained, working alongside your own legal counsel.</p></div>
-        <div class="adv-o"><div class="adv-h"><b>Private Secretarial</b><i>the record</i></div><p>Keeps the structure in order, year to year.</p></div>
-        <div class="adv-note">Anywhere in the world, by appointment. I hold no client money.</div>
+        <div class="adv-o" tabindex="0"><div class="adv-h"><b>Trustee in Equity (Fact)</b><i>the office</i></div><p>Holds office under the deed and acts in fact, bound in equity to carry out the trust.</p><span class="adv-tip" role="tooltip">I hold office under the deed and act in fact, not merely on paper. In equity I am bound to carry out the trust for the beneficiaries, and answerable to them for it.</span></div>
+        <div class="adv-o" tabindex="0"><div class="adv-h"><b>Trustee of Last Resort</b><i>the standby</i></div><p>Steps in when no one else can or will, so the trust is never left without someone to act.</p><span class="adv-tip" role="tooltip">If the trustee dies, resigns or cannot act, I step in so the trust is never left without someone to act. A standing appointment, ready before it is needed.</span></div>
+        <div class="adv-o" tabindex="0"><div class="adv-h"><b>Trust Protector</b><i>the check</i></div><p>The independent office written into the deed, outside the trustee and the beneficiaries.</p><span class="adv-tip" role="tooltip">An independent office written into the deed, outside the trustee and the beneficiaries. I hold the powers the deed gives the protector, such as reviewing, removing or replacing a trustee.</span></div>
+        <div class="adv-o" tabindex="0"><div class="adv-h"><b>Estate, Trust, &amp; Structure Advisory</b><i>the review</i></div><p>Your estate, trust and structure reviewed and explained, working alongside your own legal counsel.</p><span class="adv-tip" role="tooltip">A review of your estate, trust and structure, explained in plain language and worked through alongside your own lawyers, who give the legal advice.</span></div>
+        <div class="adv-o" tabindex="0"><div class="adv-h"><b>Private Secretarial</b><i>the record</i></div><p>Keeps the structure in order, year to year.</p><span class="adv-tip" role="tooltip">Keeps the structure and its record in order year to year: registers, minutes, resolutions and filings, including your digital footprint and web design.</span></div>
+        <div class="adv-note">Anywhere in the world, by appointment.</div>
         <a class="btn" href="https://marktucker.au">Find out more</a>
       </aside>
   </div>
@@ -599,7 +600,7 @@ var CHAPTERS = [
     d.innerHTML='<span class="no">'+no+'</span><span class="t">'+title+'</span><span class="row"><span>'+label+'</span>'+buy+'</span>'+tip;
     grid.appendChild(d);
   }
-  [].forEach.call(document.querySelectorAll('.adv-hd'),function(n){n.addEventListener('click',function(){this.classList.toggle('open');});});
+  [].forEach.call(document.querySelectorAll('.adv-hd,.adv-o'),function(n){n.addEventListener('click',function(){this.classList.toggle('open');});});
   var c=document.getElementById('copy'),cn=document.getElementById('copynote');
   c.addEventListener('click',function(){
     var t=document.getElementById('addr').textContent;
