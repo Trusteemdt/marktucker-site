@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgBAMAAACBVGfHAAAAGFBMVEX////s7fDV2N60ucWIkKNdaIIyQGEUJEpUwYILAAABKUlEQVR42l3QMU4CQRTG8f/sDoKFZkELjYUjdFQTYmIizcbEngNQcAQTCw8hXsDKI1jYmkhj1AK3MBZaSDA0JsQ1WCCysxY7rAuveTO/vO9NMpCUPLIHx3aXBSC/AC3UPHg05kCmWyy4Md9zoLpcqCw0atgls6WCKBvJmWumSxlwfosUOxnQzpCvUGcgd4jp+Sk4XjugNPmPuKzdxKGWKYho6BkTuOk/HGzts/E8ng5mE+WfNx2NdKAtOIxeAhM9Kd+C6132FUwN6QTbUOPVXtDx8NGjWyFnX2mKKhVZv6q9DxKoi+UKdJqfHyshDriTHsB9e7ehQcJ6XgGcAAocaJEtmbQzVQ4f8v4mCNjzAYjfSqun4MLgrjougCgWzG0Sic5jeRz1dxDAH4pSUNRjYgw8AAAAAElFTkSuQmCC">
 <meta name="description" content="Mark Tucker: forty years of research into money, equity and the estate. A Remedy Through Time: the free essay, talks, the treatise and the books.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap">
 <style>
 :root{
   --paper:#f1f3f6; --paper-2:#e4e8ee; --ink:#14244a; --ink-soft:#4a5672; --rule:#b9c1cf;
@@ -51,7 +51,7 @@ p{max-width:var(--measure);margin:0 0 1rem}
 .lede{font-size:1.2rem;color:var(--ink-soft)}
 .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--seal);margin-bottom:.9rem;display:block}
 
-.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3rem;padding-block:5rem 4.5rem;border-bottom:3px double var(--rule);align-items:end}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3rem;padding-block:3rem 4.5rem;border-bottom:3px double var(--rule);align-items:start}
 .hero h1{font-size:clamp(2rem,6.6vw,4.9rem);letter-spacing:-.01em}
 .hero h1 .ln{display:block;white-space:nowrap}
 .hero h1 em{font-style:italic;color:var(--seal);display:block;margin-top:.15em}
@@ -63,13 +63,18 @@ p{max-width:var(--measure);margin:0 0 1rem}
 .btn[aria-disabled="true"]{opacity:.55;cursor:default}
 .btn[aria-disabled="true"]:hover{background:var(--ink);border-color:var(--ink)}
 
-.account{background:var(--card);border:1px solid var(--rule);font-family:var(--mono);font-size:.85rem}
-.account caption{caption-side:top;text-align:left;padding:.8rem 1rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid var(--rule);background:var(--card)}
-.account table{width:100%;border-collapse:collapse}
-.account td{padding:.7rem 1rem;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
-.account td.n{text-align:right;white-space:nowrap}
-.account tr.total td{border-bottom:3px double var(--ink);font-weight:500}
-.account .note{padding:.9rem 1rem;font-family:var(--body);font-style:italic;color:var(--ink-soft);font-size:.98rem}
+.adv{max-width:25rem;margin:0 0 3rem;border:1px solid var(--ink);background:var(--card);padding:1.6rem 1.7rem 1.7rem}
+.adv-cap{font-family:var(--mono);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--seal);padding-bottom:1rem}
+.adv-hd{font-family:var(--display);font-weight:500;font-size:1.55rem;line-height:1.2;color:var(--seal);margin:0 0 1rem;position:relative;cursor:help;outline-offset:3px}
+.adv-tip{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:6;padding:.8rem .95rem;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:.9rem;line-height:1.5;font-weight:400;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+.adv-tip:after{content:"";position:absolute;left:1.4rem;bottom:100%;border:7px solid transparent;border-bottom-color:var(--ink)}
+.adv-hd:hover .adv-tip,.adv-hd:focus .adv-tip,.adv-hd.open .adv-tip{opacity:1;visibility:visible;transform:none}
+.adv-o{padding:.55rem 0}
+.adv-h{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.adv-h b{font-family:var(--display);font-weight:500;font-size:1.2rem;line-height:1.2;color:var(--seal)}
+.adv-h i{font-family:var(--mono);font-style:normal;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--seal);white-space:nowrap}
+.adv-o p{margin:.15rem 0 0;color:var(--ink-soft);font-size:.95rem;line-height:1.45}
+.adv-note{font-style:italic;color:var(--ink-soft);font-size:1rem;line-height:1.45;padding:1rem 0 1.2rem}
 .neg{color:var(--seal)}
 
 .path{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:0;border-top:1px solid var(--rule)}
@@ -224,6 +229,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
 
   <div class="hero">
     <div>
+      <aside class="adv" aria-label="Trust advisory">
+        <div class="adv-cap">Trust Advisory &middot; By Appointment</div>
+        <h2 class="adv-hd" tabindex="0">A Trustee in Equity (Fact), Trustee of Last Resort, and Trust Protector by appointment.
+          <span class="adv-tip" role="tooltip">Three offices, written into the deed and held by one independent person. As Trustee in Equity I hold office and act in fact, bound in equity to carry out the trust. As Trustee of Last Resort I stand ready to step in if the trustee dies, resigns or cannot act. As Trust Protector I sit outside the trustee and the beneficiaries as the check. Private Secretarial keeps the structure and its record in order year to year, including your digital footprint and web design. I hold no client money, and your own lawyers give the legal advice.</span>
+        </h2>
+        <div class="adv-o"><div class="adv-h"><b>Trustee in Equity (Fact)</b><i>the office</i></div><p>Holds office under the deed and acts in fact, bound in equity to carry out the trust.</p></div>
+        <div class="adv-o"><div class="adv-h"><b>Trustee of Last Resort</b><i>the standby</i></div><p>Steps in when no one else can or will, so the trust is never left without someone to act.</p></div>
+        <div class="adv-o"><div class="adv-h"><b>Trust Protector</b><i>the check</i></div><p>The independent office written into the deed, outside the trustee and the beneficiaries.</p></div>
+        <div class="adv-o"><div class="adv-h"><b>Trust &amp; Structure Advisory</b><i>the review</i></div><p>Your trust and its structure reviewed and explained, working alongside your own legal counsel.</p></div>
+        <div class="adv-o"><div class="adv-h"><b>Private Secretarial</b><i>the record</i></div><p>Keeps the structure in order, year to year.</p></div>
+        <div class="adv-note">Anywhere in the world, by appointment. I hold no client money.</div>
+        <a class="btn" href="https://marktucker.au">Find out more</a>
+      </aside>
       <span class="eyebrow">A Remedy Through Time</span>
       <h1><span class="ln">Consideration</span><span class="ln">was tendered.</span><em><span class="ln">Substance</span><span class="ln">was withheld.</span></em></h1>
       <p class="lede">Forty years of research into money, equity and the estate, written for anyone willing to look beneath the surface. Who are we as conscious beings, and what is our place amongst the cosmos? … I dive deep into how modern money is created as credit: a promise recorded on both sides of a ledger, equal and opposite. The Bank of England said as much in 2014, and so much more…</p>
@@ -234,21 +252,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-be
         <a class="btn ghost" href="#treatise">The treatise</a>
       </div>
     </div>
-    <div class="account" role="figure" aria-label="The account, balanced by compensatio">
-      <table>
-        <caption>The account · balanced by compensatio</caption>
-        <tbody>
-          <tr><td>Constitutor obligation</td><td class="n neg">−1</td></tr>
-          <tr><td>Origination credit, never returned</td><td class="n">+1</td></tr>
-          <tr class="total"><td>Balance of account</td><td class="n">0</td></tr>
-        </tbody>
-      </table>
-      <div class="note">Every debit has its credit. The question is who holds it.</div>
-    </div>
   </div>
 
   <div class="brief" id="brief">
-    <span class="eyebrow">How the ledger above is read</span>
+    <span class="eyebrow">The reasoning</span>
     <h2>The credit-creation argument in brief</h2>
     <ol>
       <li><span class="n">1</span><p><b>Money is created as credit.</b> When a bank lends, it creates a loan and a deposit at the same moment, <i>ex nihilo</i>: an asset and a liability, equal and opposite. Before the 1930s a note was a promise redeemable in gold or silver; since then, with substance withdrawn, the promise stands on the obligor alone.<span class="src">Bank of England, 2014 · Perry v United States, 1935</span></p></li>
@@ -592,6 +599,7 @@ var CHAPTERS = [
     d.innerHTML='<span class="no">'+no+'</span><span class="t">'+title+'</span><span class="row"><span>'+label+'</span>'+buy+'</span>'+tip;
     grid.appendChild(d);
   }
+  [].forEach.call(document.querySelectorAll('.adv-hd'),function(n){n.addEventListener('click',function(){this.classList.toggle('open');});});
   var c=document.getElementById('copy'),cn=document.getElementById('copynote');
   c.addEventListener('click',function(){
     var t=document.getElementById('addr').textContent;
