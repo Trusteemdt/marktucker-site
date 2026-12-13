@@ -26,7 +26,7 @@
   --seal:#e07a6c; --brass:#d4ae5a; --card:#121b30; color-scheme:dark}
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:6.5rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.075rem;line-height:1.65;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -35,12 +35,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .wrap{max-width:1080px;margin:0 auto}
 
 header.mast{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
-.mast .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:baseline;justify-content:space-between;padding-block:.8rem}
+.mast .wrap{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:baseline;justify-content:center;padding-block:.7rem}
+nav{flex:1 1 100%}
 .name{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.01em;text-decoration:none;display:inline-flex;align-items:baseline;gap:.5rem}
 .name:hover{color:var(--seal)}
 .mt{font-family:var(--display);font-weight:700;font-size:2.4rem;line-height:1;color:var(--seal);text-decoration:none}
 .mt:hover{color:var(--ink)}
-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem .85rem}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;justify-content:center}
 nav a{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:var(--seal)}
 nav a:hover{color:var(--ink)}
 
@@ -265,6 +266,7 @@ nav a:hover,.eyebrow:hover,.adv-cap:hover,.adv-hd:hover,.adv-h:hover b,.adv-h:ho
     <a class="mt" href="#top" aria-label="Mark Tucker, back to top">MT</a>
     <a class="name" href="#top">Mark Tucker</a>
     <nav aria-label="Sections"><ul>
+      <li><a href="#brief">The Reasoning</a></li>
       <li><a href="#essay">The Essay</a></li>
       <li><a href="#talks">Talks &amp; Events</a></li>
       <li><a href="#treatise">Treatise</a></li>
