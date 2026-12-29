@@ -45,12 +45,12 @@ header.mast{position:sticky;top:0;z-index:5;background:var(--paper);border-botto
 .mast .wrap{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:baseline;justify-content:center;padding-block:.7rem}
 nav{flex:1 1 100%}
 .mast .wrap{position:relative}
-nav{order:1}.members{order:2;flex:1 1 100%;display:flex;align-items:center;justify-content:flex-end;gap:.6rem;padding:.25rem var(--gutter,1.25rem) 0}
+.adv-col{max-width:25rem;width:100%;display:flex;flex-direction:column}.adv-col .adv{margin-top:.6rem}.members{display:flex;align-items:center;justify-content:flex-end;gap:.6rem;margin-top:1.2rem}
 .members .ask-ai{font-family:var(--display);font-style:italic;font-size:1rem;color:var(--seal);white-space:nowrap}
 .login{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--seal);text-decoration:none;border:1px solid var(--seal);border-radius:3px;padding:.2rem .65rem;white-space:nowrap}
 .login:hover{background:var(--seal);color:var(--paper)}
 #signout{margin:0}#signout[hidden]{display:none}button.login{background:none;line-height:inherit;cursor:pointer}
-@media (max-width:960px){.members{justify-content:center;padding-inline:0}.members .ask-ai{font-size:.9rem}.login{border:0;padding:0;font-size:.95rem}}
+@media (max-width:960px){.members{margin-top:0}.members .ask-ai{font-size:.9rem}.login{border:0;padding:0;font-size:.95rem}}
 .name{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.01em;text-decoration:none;display:inline-flex;align-items:baseline;gap:.5rem}
 .name:hover{color:var(--seal)}
 .mt{font-family:var(--display);font-weight:700;font-size:2.4rem;line-height:1;color:var(--seal);text-decoration:none}
@@ -285,15 +285,6 @@ nav a:hover,.eyebrow:hover,.adv-cap:hover,.adv-hd:hover,.adv-h:hover b,.adv-h:ho
   <div class="wrap">
     <a class="mt" href="#top" aria-label="Mark Tucker, back to top">MT</a>
     <a class="name" href="#top">Mark Tucker</a>
-    <div class="members"><span class="ask-ai">Ask Mark's AI &rarr;</span><a class="login" href="https://marktucker.au/login.html">Members' area</a><form id="signout" method="post" action="https://marktucker.au/signout" hidden><button class="login" type="submit">Sign out</button></form></div>
-<script>
-/* Members only: the "Home page" link on marktucker.au adds ?m=1, and signing out comes back with ?m=0.
-   It is a plain yes or no with nothing about the person, kept in this browser to show the Sign out button. */
-(function(){var m=(location.search.match(/[?&]m=([01])(?:&|$)/)||[])[1];
-try{if(m==='1')localStorage.setItem('mt_member','1');if(m==='0')localStorage.removeItem('mt_member');if(localStorage.getItem('mt_member'))m='1'}catch(e){}
-if(m)try{var u=new URL(location.href);u.searchParams.delete('m');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
-document.getElementById('signout').hidden=m!=='1'})();
-</script>
     <nav aria-label="Sections"><ul>
       <li><a href="#brief">The Reasoning</a></li>
       <li><a href="#essay">The Essay</a></li>
@@ -325,6 +316,16 @@ document.getElementById('signout').hidden=m!=='1'})();
         <a class="btn ghost" href="#treatise">The treatise</a>
       </div>
     </div>
+      <div class="adv-col">
+    <div class="members"><span class="ask-ai">Ask Mark's AI &rarr;</span><a class="login" href="https://marktucker.au/login.html">Members' area</a><form id="signout" method="post" action="https://marktucker.au/signout" hidden><button class="login" type="submit">Sign out</button></form></div>
+<script>
+/* Members only: the "Home page" link on marktucker.au adds ?m=1, and signing out comes back with ?m=0.
+   It is a plain yes or no with nothing about the person, kept in this browser to show the Sign out button. */
+(function(){var m=(location.search.match(/[?&]m=([01])(?:&|$)/)||[])[1];
+try{if(m==='1')localStorage.setItem('mt_member','1');if(m==='0')localStorage.removeItem('mt_member');if(localStorage.getItem('mt_member'))m='1'}catch(e){}
+if(m)try{var u=new URL(location.href);u.searchParams.delete('m');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
+document.getElementById('signout').hidden=m!=='1'})();
+</script>
       <aside class="adv" aria-label="Trust advisory">
         <div class="adv-cap" tabindex="0">Trust Advisory &middot; By Appointment<span class="adv-tip" role="tooltip">&ldquo;By Appointment&rdquo; means; I take on a limited number of structures at a time, so each one gets my full and undivided attention. You write to me, we talk first, and I only accept an appointment I can do properly. There is no half measure in this; you are paying for my professionalism and knowledge.</span></div>
         <h2 class="adv-hd" tabindex="0">A Trustee in Equity, Trustee of Last Resort, and Trust Protector by appointment.
@@ -340,6 +341,7 @@ document.getElementById('signout').hidden=m!=='1'})();
         <div class="adv-photo"><img id="card-img" alt="Mark Tucker" width="220" height="208"></div>
         <p class="adv-start"><a href="https://trusteemdt.com" target="_blank" rel="noopener">Start Here; <span class="ac">Find Out More</span>.</a></p>
       </aside>
+      </div>
       <p class="edu hero-edu">This work operates within equity and the Law Merchant, not against statute.</p>
   </div>
 
