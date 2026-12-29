@@ -45,13 +45,12 @@ header.mast{position:sticky;top:0;z-index:5;background:var(--paper);border-botto
 .mast .wrap{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:baseline;justify-content:center;padding-block:.7rem}
 nav{flex:1 1 100%}
 .mast .wrap{position:relative}
-.members{position:absolute;right:var(--gutter,1.25rem);top:1.15rem;display:flex;align-items:center;gap:.6rem}
+nav{order:1}.members{order:2;flex:1 1 100%;display:flex;align-items:center;justify-content:flex-end;gap:.6rem;padding:.25rem var(--gutter,1.25rem) 0}
 .members .ask-ai{font-family:var(--display);font-style:italic;font-size:1rem;color:var(--seal);white-space:nowrap}
 .login{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--seal);text-decoration:none;border:1px solid var(--seal);border-radius:3px;padding:.2rem .65rem;white-space:nowrap}
 .login:hover{background:var(--seal);color:var(--paper)}
 #signout{margin:0}#signout[hidden]{display:none}button.login{background:none;line-height:inherit;cursor:pointer}
-@media (min-width:961px) and (max-width:1240px){.members:has(#signout:not([hidden])) .ask-ai{display:none}}
-@media (max-width:960px){.members{position:static;order:-1;flex:1 1 100%;justify-content:flex-end}.members .ask-ai{font-size:.9rem}.login{border:0;padding:0;font-size:.95rem}}
+@media (max-width:960px){.members{justify-content:center;padding-inline:0}.members .ask-ai{font-size:.9rem}.login{border:0;padding:0;font-size:.95rem}}
 .name{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.01em;text-decoration:none;display:inline-flex;align-items:baseline;gap:.5rem}
 .name:hover{color:var(--seal)}
 .mt{font-family:var(--display);font-weight:700;font-size:2.4rem;line-height:1;color:var(--seal);text-decoration:none}
