@@ -49,6 +49,8 @@ nav{flex:1 1 100%}
 .members .ask-ai{font-family:var(--display);font-style:italic;font-size:1rem;color:var(--seal);white-space:nowrap}
 .login{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--seal);text-decoration:none;border:1px solid var(--seal);border-radius:3px;padding:.2rem .65rem;white-space:nowrap}
 .login:hover{background:var(--seal);color:var(--paper)}
+#signout{margin:0}#signout[hidden]{display:none}button.login{background:none;line-height:inherit;cursor:pointer}
+@media (min-width:961px) and (max-width:1240px){.members:has(#signout:not([hidden])) .ask-ai{display:none}}
 @media (max-width:960px){.members{position:static;order:-1;flex:1 1 100%;justify-content:flex-end}.members .ask-ai{font-size:.9rem}.login{border:0;padding:0;font-size:.95rem}}
 .name{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.01em;text-decoration:none;display:inline-flex;align-items:baseline;gap:.5rem}
 .name:hover{color:var(--seal)}
@@ -284,7 +286,15 @@ nav a:hover,.eyebrow:hover,.adv-cap:hover,.adv-hd:hover,.adv-h:hover b,.adv-h:ho
   <div class="wrap">
     <a class="mt" href="#top" aria-label="Mark Tucker, back to top">MT</a>
     <a class="name" href="#top">Mark Tucker</a>
-    <div class="members"><span class="ask-ai">Ask Mark's AI &rarr;</span><a class="login" href="https://marktucker.au/login.html">Members' area</a></div>
+    <div class="members"><span class="ask-ai">Ask Mark's AI &rarr;</span><a class="login" href="https://marktucker.au/login.html">Members' area</a><form id="signout" method="post" action="https://marktucker.au/signout" hidden><button class="login" type="submit">Sign out</button></form></div>
+<script>
+/* Members only: the "Home page" link on marktucker.au adds ?m=1, and signing out comes back with ?m=0.
+   It is a plain yes or no with nothing about the person, kept in this browser to show the Sign out button. */
+(function(){var m=(location.search.match(/[?&]m=([01])(?:&|$)/)||[])[1];
+try{if(m==='1')localStorage.setItem('mt_member','1');if(m==='0')localStorage.removeItem('mt_member');if(localStorage.getItem('mt_member'))m='1'}catch(e){}
+if(m)try{var u=new URL(location.href);u.searchParams.delete('m');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
+document.getElementById('signout').hidden=m!=='1'})();
+</script>
     <nav aria-label="Sections"><ul>
       <li><a href="#brief">The Reasoning</a></li>
       <li><a href="#essay">The Essay</a></li>
