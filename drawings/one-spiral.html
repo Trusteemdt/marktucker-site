@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One spiral</title>
+<style>:root{--out:#e08a86;--back:#6ea8e8;--cup:#7fbf7f;--body:#e0a020;--ink:#eee;--dot:#aaa;--bg:#1a1a1a}body{background:var(--bg);color:var(--ink);font:17px/1.6 Calibri,system-ui,sans-serif;margin:0;padding:6px}svg{width:100%;display:block}svg text{fill:var(--ink);font-size:14px}</style></head><body>
+<!-- Logged by Marcus 30 Dec 2026, 04:44 WIB, as it is. One spiral, phi per turn, 7 turns, 13 cups to a turn; out 20 s, back 20 s on the same line. -->
+<svg id="sp" viewBox="-290 -290 580 650"></svg>
+<script>
+const s=document.getElementById('sp'),NS='http://www.w3.org/2000/svg',F=(1+Math.sqrt(5))/2,TAU=2*Math.PI,O=280,N=440,G=TAU/(F*F),q0=O/Math.sqrt(N),TM=7*TAU;
+function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;s.appendChild(e);return e}
+const P=n=>[(q0*Math.sqrt(n)*Math.cos(n*G)).toFixed(1),(q0*Math.sqrt(n)*Math.sin(n*G)).toFixed(1)];
+function fam(m,c){for(let i=1;i<=m;i++){const q=[];for(let n=i;n<=N;n+=m)q.push(P(n).join(','));el('polyline',{points:q.join(' '),style:'fill:none;stroke:'+c+';stroke-width:1.2;opacity:.5'})}}
+fam(21,'var(--out)');fam(34,'var(--back)');
+for(let n=1;n<=N;n++){const p=P(n);el('circle',{cx:p[0],cy:p[1],r:2,style:'fill:var(--dot)'})}
+const R=t=>O*Math.pow(F,(t-TM)/TAU);
+let pts=[];for(let t=-TAU;t<=TM;t+=.05)pts.push((R(t)*Math.cos(t)).toFixed(2)+','+(R(t)*Math.sin(t)).toFixed(2));
+el('polyline',{points:pts.join(' '),style:'fill:none;stroke:var(--ink);stroke-width:2.4'});
+const M=93,cups=[];for(let i=0;i<M;i++)cups.push({c:el('circle',{style:'fill:none;stroke:var(--cup)'}),b:el('circle',{style:'fill:var(--body)'})});
+el('circle',{cx:0,cy:0,r:4,style:'fill:var(--body)'});
+const lab=el('text',{x:0,y:312,'text-anchor':'middle'},'Going out');
+el('text',{x:0,y:340,'text-anchor':'middle'},'One spiral, seven turns, thirteen cups to a turn');
+const st=TAU/13;
+function draw(t){const ph=(t/80000)%1,u=TAU*(1-Math.cos(ph*TAU));lab.textContent=ph<.5?'Going out':'Coming back';
+ const j0=Math.ceil(-u/st);
+ for(let i=0;i<M;i++){const j=j0+i,th=j*st+u,q=cups[i],on=th<=TM;q.c.style.visibility=q.b.style.visibility=on?'visible':'hidden';if(!on)continue;
+ const o=R(th),n=o/F,r=(o-n)/2*.99,m=(o+n)/2,x=m*Math.cos(th),y=m*Math.sin(th),h=j*st*(1+F*F*F)-(j*st+u)*F*F*F,op=Math.max(0,Math.min(1,(TM-th)/st));
+ q.c.setAttribute('cx',x);q.c.setAttribute('cy',y);q.c.setAttribute('r',r);q.c.style.strokeWidth=Math.max(.6,Math.min(2.2,r/12));q.c.style.opacity=op;
+ q.b.setAttribute('cx',x+r*Math.cos(h));q.b.setAttribute('cy',y+r*Math.sin(h));q.b.setAttribute('r',Math.max(.7,r*.13));q.b.style.opacity=op}
+ requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+</script></body></html>

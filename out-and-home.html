@@ -76,7 +76,7 @@ let hi=0,last=-1;
 function at(t){const w=t%D,c=Math.floor(t/D);if(last>=0&&c!==last)hi=(hi+1)%A;last=c;for(let k=0;k<M;k++){const u=k*D+w,p=pt(u,u,u*W),e=B[k];e.style.display=u<14?'':'none';e.setAttribute('cx',p[0]);e.setAttribute('cy',p[1]);e.setAttribute('r',Math.max(1.3,R(u)*.026));e.style.fill=u<=7?OUT:HOME}
 for(let j=0;j<A;j++){const u0=j*D+w,h=j===hi;L[j][0].setAttribute('points',curve(u0,0,7));L[j][1].setAttribute('points',curve(u0,7,14));L[j].forEach(l=>{l.style.strokeWidth=h?6:1.6;l.style.opacity=h?1:.5});const p=pt(7,u0+(7-u0)/4,0);Q[j].setAttribute('cx',p[0]);Q[j].setAttribute('cy',p[1])}}
 let run=!matchMedia('(prefers-reduced-motion: reduce)').matches,t0=null,off=0,id=0;const btn=document.getElementById('pp');
-const g=t=>{if(t0===null)t0=t-off;off=t-t0;at(off/24000);id=requestAnimationFrame(g)};
+const g=t=>{if(t0===null)t0=t-off;off=t-t0;at(off/48000);id=requestAnimationFrame(g)};
 function set(){btn.textContent=run?'Pause':'Play';if(run){t0=null;id=requestAnimationFrame(g)}else cancelAnimationFrame(id)}
 at(.03);set();btn.onclick=()=>{run=!run;set()};})();
 

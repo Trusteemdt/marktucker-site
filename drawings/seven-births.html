@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seven births, seven deaths</title>
+<style>:root{--out:#e08a86;--back:#6ea8e8;--path:#7fbf7f;--gold:#e0a020;--ink:#eee;--dot:#aaa;--bg:#1a1a1a}body{background:var(--bg);color:var(--ink);font:17px/1.6 Calibri,system-ui,sans-serif;margin:0;padding:6px}svg{width:100%;display:block}svg text{fill:var(--ink);font-size:14px}</style></head><body>
+
+<svg id="bl" viewBox="-290 -290 580 660" role="img" aria-label="One being spiralling home through seven layers over a lattice of spirals"></svg>
+<script>
+(()=>{const s=document.getElementById('bl'),NS='http://www.w3.org/2000/svg',F=(1+Math.sqrt(5))/2,TAU=2*Math.PI,O=270,TL=10000,N=440,G=TAU/(F*F),q0=O/Math.sqrt(N);
+function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;s.appendChild(e);return e}
+const P=n=>[q0*Math.sqrt(n)*Math.cos(n*G),q0*Math.sqrt(n)*Math.sin(n*G)];
+function fam(m,c){for(let i=1;i<=m;i++){const q=[];for(let n=i;n<=N;n+=m)q.push(P(n).map(v=>v.toFixed(1)).join(','));el('polyline',{points:q.join(' '),style:'fill:none;stroke:'+c+';stroke-width:1.2;opacity:.55'})}}
+fam(21,'var(--out)');fam(34,'var(--back)');
+const nodes=[];for(let n=1;n<=N;n++){const p=P(n);nodes.push({p,e:el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:2,style:'fill:var(--dot)'}),on:false})}
+const rings=[];for(let k=0;k<=7;k++)rings.push(el('circle',{cx:0,cy:0,r:O/Math.pow(F,k),style:'fill:none;stroke:var(--ink);stroke-width:1.6'}));
+const R=u=>O*Math.pow(F,-u),pos=u=>{const a=u*TAU-Math.PI/2;return[R(u)*Math.cos(a),R(u)*Math.sin(a)]};
+const trail=el('polyline',{style:'fill:none;stroke:var(--path);stroke-width:3.2'});
+el('circle',{cx:0,cy:0,r:4,style:'fill:var(--gold)'});
+const load=el('circle',{style:'fill:var(--gold);opacity:.45'}),me=el('circle',{style:'fill:var(--ink)'}),flash=el('circle',{style:'fill:none;stroke:var(--gold);stroke-width:3'});
+const a=el('text',{x:0,y:312,'text-anchor':'middle'},''),b=el('text',{x:0,y:340,'text-anchor':'middle'},'');
+let last=0;
+function at(u){const k=Math.min(6,Math.floor(u)),p=pos(u),f=u-Math.floor(u);
+ if(u<last)nodes.forEach(n=>{n.on=false;n.e.style.fill='var(--dot)';n.e.setAttribute('r',2)});last=u;
+ if(u<7)nodes.forEach(n=>{if(!n.on&&Math.hypot(n.p[0]-p[0],n.p[1]-p[1])<6){n.on=true;n.e.style.fill='var(--gold)';n.e.setAttribute('r',3.6)}});
+ const q=[];for(let v=0;v<=u;v+=.012)q.push(pos(v).map(z=>z.toFixed(1)).join(','));q.push(p.map(z=>z.toFixed(1)).join(','));trail.setAttribute('points',q.join(' '));
+ load.setAttribute('cx',p[0]);load.setAttribute('cy',p[1]);load.setAttribute('r',Math.max(1,R(u)*.13));me.setAttribute('cx',p[0]);me.setAttribute('cy',p[1]);me.setAttribute('r',Math.max(1.6,R(u)*.022));
+ const e=Math.floor(u),show=e>=1&&(f<.3||u>=7);rings.forEach((r,i)=>{const h=show&&i===e;r.style.stroke=h?'var(--gold)':'var(--ink)';r.style.strokeWidth=h?4:1.6});
+ const c=pos(e);flash.style.visibility=show&&u<7?'visible':'hidden';flash.setAttribute('cx',c[0]);flash.setAttribute('cy',c[1]);flash.setAttribute('r',4+f*60);flash.style.opacity=Math.max(0,1-f/.3);
+ a.textContent=u>=7?'Seven deaths, and home is just inside':show?'Died to layer '+e+', born to layer '+(e+1):'Living in layer '+(k+1);
+ b.textContent='Load left: '+(100*Math.pow(F,-u)).toFixed(u>=5?1:0)+'%'}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)at(7);else{const f=t=>{at(Math.min(7,(t%(TL*7+6000))/TL));requestAnimationFrame(f)};requestAnimationFrame(f)}})();
+</script>
+
+
+
+
+
+
+
+</body></html>

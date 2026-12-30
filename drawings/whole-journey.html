@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The whole journey</title>
+<style>:root{--out:#e08a86;--back:#6ea8e8;--path:#7fbf7f;--gold:#e0a020;--ink:#eee;--dot:#aaa;--bg:#1a1a1a}body{background:var(--bg);color:var(--ink);font:17px/1.6 Calibri,system-ui,sans-serif;margin:0;padding:6px}svg{width:100%;display:block}svg text{fill:var(--ink);font-size:14px}</style></head><body>
+
+<svg id="wj" viewBox="-290 -290 580 690" role="img" aria-label="Two mirrored spirals, one going out from the source and one coming home, meeting at every door"></svg>
+<script>
+(()=>{const s=document.getElementById('wj'),NS='http://www.w3.org/2000/svg',F=(1+Math.sqrt(5))/2,TAU=2*Math.PI,O=270,TL=6000,N=440,G=TAU/(F*F),q0=O/Math.sqrt(N),OUT='var(--gold)',HOME='var(--path)';
+function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;s.appendChild(e);return e}
+const P=n=>[q0*Math.sqrt(n)*Math.cos(n*G),q0*Math.sqrt(n)*Math.sin(n*G)];
+function fam(m,c){for(let i=1;i<=m;i++){const q=[];for(let n=i;n<=N;n+=m)q.push(P(n).map(v=>v.toFixed(1)).join(','));el('polyline',{points:q.join(' '),style:'fill:none;stroke:'+c+';stroke-width:1.1;opacity:.45'})}}
+fam(21,'var(--out)');fam(34,'var(--back)');
+for(let n=1;n<=N;n++){const p=P(n);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:1.8,style:'fill:var(--dot)'})}
+for(let k=0;k<=7;k++)el('circle',{cx:0,cy:0,r:O/Math.pow(F,k),style:'fill:none;stroke:var(--ink);stroke-width:1.2;opacity:.8'});
+const R=u=>u<=7?O*Math.pow(F,u-7):O*Math.pow(F,7-u),pos=u=>{const a=u*TAU-Math.PI/2;return[R(u)*Math.cos(a),R(u)*Math.sin(a)]};
+const path=(a,b)=>{const q=[];for(let v=a;v<b;v+=.012)q.push(pos(v).map(z=>z.toFixed(1)).join(','));q.push(pos(b).map(z=>z.toFixed(1)).join(','));return q.join(' ')};
+el('polyline',{points:path(0,7),style:'fill:none;stroke:'+OUT+';stroke-width:1.6;opacity:.5'});el('polyline',{points:path(7,14),style:'fill:none;stroke:'+HOME+';stroke-width:1.6;opacity:.5'});
+const t1=el('polyline',{style:'fill:none;stroke:'+OUT+';stroke-width:3.6'}),t2=el('polyline',{style:'fill:none;stroke:'+HOME+';stroke-width:3.6'});
+for(let i=0;i<=14;i++){const p=pos(7+i/2);el('circle',{cx:p[0],cy:p[1],r:Math.max(2,5.5*Math.pow(F,-i/8)),style:'fill:var(--ink)'})}
+el('circle',{cx:0,cy:0,r:4,style:'fill:var(--out)'});
+const load=el('circle',{style:'opacity:.5'}),me=el('circle',{style:'fill:var(--ink)'});
+const a=el('text',{x:0,y:312,'text-anchor':'middle'},''),b=el('text',{x:0,y:338,'text-anchor':'middle'},'');
+el('line',{x1:-250,y1:370,x2:-222,y2:370,style:'stroke:'+OUT+';stroke-width:4'});el('text',{x:-214,y:375},'Out: forgetting');el('line',{x1:-85,y1:370,x2:-57,y2:370,style:'stroke:'+HOME+';stroke-width:4'});el('text',{x:-49,y:375},'Home: remembering');el('circle',{cx:112,cy:370,r:5,style:'fill:var(--ink)'});el('text',{x:124,y:375},'Where they meet');
+function at(u){const p=pos(u),f=u<=7;t1.setAttribute('points',path(0,Math.min(u,7)));t2.setAttribute('points',f?'':path(7,u));load.style.fill=f?OUT:HOME;
+ load.setAttribute('cx',p[0]);load.setAttribute('cy',p[1]);load.setAttribute('r',Math.max(1,R(u)*.13));me.setAttribute('cx',p[0]);me.setAttribute('cy',p[1]);me.setAttribute('r',Math.max(1.6,R(u)*.022));
+ const w=f?u:u-7;a.textContent=u>=14?'Home, with the seed':f?'Going out, layer '+(7-Math.min(6,Math.floor(w))):'Coming home, layer '+(1+Math.min(6,Math.floor(w)));
+ b.textContent=(f?'Still remembered: ':'Load left: ')+(100*Math.pow(F,-w)).toFixed(w>=5?1:0)+'%'}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)at(14);else{const g=t=>{at(Math.min(14,(t%(TL*14+5000))/TL));requestAnimationFrame(g)};requestAnimationFrame(g)}})();
+</script>
+
+
+
+
+
+
+
+
+</body></html>
