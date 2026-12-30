@@ -12,7 +12,7 @@ fam(21,'var(--out)');fam(34,'var(--back)');
 for(let n=1;n<=N;n++){const p=P(n);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:1.8,style:'fill:var(--dot)'})}
 for(let k=0;k<=7;k++)el('ellipse',{cx:0,cy:0,rx:O/Math.pow(F,k),ry:Y*O/Math.pow(F,k),style:'fill:none;stroke:var(--ink);stroke-width:1.2;opacity:.8'});
 const A=13,E=4/3,D=E/A,M=137,W=12;
-const R=u=>u<=7?O*Math.pow(F,u-7):O*Math.pow(F,7-u),pt=(v,turn,ph)=>{const r=R(v),K=.07*Math.min(1,Math.abs(v-7)),a=turn*TAU-Math.PI/2,b=ph*TAU,x=r*(1+K*Math.cos(b)),y=r*K*Math.sin(b);return[x*Math.cos(a)-y*Math.sin(a),Y*(x*Math.sin(a)+y*Math.cos(a))]};
+const R=u=>{const x=Math.abs(u-7);return O*Math.pow(F,-(x>=.5?x:x*x+.25))},pt=(v,turn,ph)=>{const r=R(v),K=.07*Math.min(1,Math.abs(v-7)),a=turn*TAU-Math.PI/2,b=ph*TAU,x=r*(1+K*Math.cos(b)),y=r*K*Math.sin(b);return[x*Math.cos(a)-y*Math.sin(a),Y*(x*Math.sin(a)+y*Math.cos(a))]};
 const L=[];for(let j=0;j<A;j++)L.push([el('polyline',{style:'fill:none;stroke-width:2;opacity:.65;stroke:'+OUT}),el('polyline',{style:'fill:none;stroke-width:2;opacity:.65;stroke:'+HOME})]);
 const mk=()=>[...Array(M)].map(()=>[el('line',{style:'stroke-width:.8;opacity:.6'}),el('circle',{style:'stroke:var(--ink);stroke-width:.7'})]);
 const LOW=mk();const UP=mk();

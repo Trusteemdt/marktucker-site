@@ -52,17 +52,17 @@ svg text{fill:#eee;font-size:14px}
 
 (()=>{const s=document.getElementById('so'),NS='http://www.w3.org/2000/svg',F=(1+Math.sqrt(5))/2,TAU=2*Math.PI,O=290,D=4/39,M=137,W=12,OUT='var(--gold)',HOME='var(--path)',INK='var(--ink)';
 function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;s.appendChild(e);return e}
-const T=Math.tan(15*Math.PI/180);
+const T=Math.tan(7.5*Math.PI/180);
 [-1,1].forEach(g=>el('path',{d:'M'+(-O)+' '+(-g*O*T)+'L'+O+' '+(g*O*T),style:'fill:none;stroke:var(--dot);stroke-width:.8;stroke-dasharray:3 5;opacity:.6'}));
-const R=u=>u<=7?O*Math.pow(F,u-7):O*Math.pow(F,7-u);
-const fr=x=>x-Math.floor(x),pos=(u,id)=>{const r=R(u),a=u*TAU-Math.PI/2;return[r*Math.cos(a),-r*Math.sin((u*3+fr(id*.618034))*TAU)*Math.tan((12+3*fr(id*.414214))*Math.PI/180),r*Math.sin(a)/O]};
+const R=u=>{const x=Math.abs(u-7);return O*Math.pow(F,-(x>=.5?x:x*x+.25))};
+const fr=x=>x-Math.floor(x),pos=(u,id)=>{const r=R(u),a=u*TAU-Math.PI/2;return[r*Math.cos(a),-r*Math.sin((u*3+fr(id*.618034))*TAU)*Math.tan((6+1.5*fr(id*.414214))*Math.PI/180),r*Math.sin(a)/O]};
 const mk=()=>[...Array(M)].map(()=>[el('polyline',{style:'fill:none;stroke-width:1.2;stroke-linecap:round'}),el('circle',{style:'stroke:'+INK+';stroke-width:.7'})]);
 const BACK=mk();
 el('line',{x1:-O,y1:0,x2:O,y2:0,style:'stroke:'+INK+';stroke-width:2'});
 for(let k=0;k<=7;k++)[-1,1].forEach(g=>el('line',{x1:g*O/Math.pow(F,k),x2:g*O/Math.pow(F,k),y1:-6,y2:6,style:'stroke:'+INK+';stroke-width:1.4'}));
 el('circle',{cx:0,cy:0,r:4.5,style:'fill:var(--out)'});
 const FRONT=mk();
-el('text',{x:O,y:-O*T-8,'text-anchor':'end',class:'ts'},'15° above');el('text',{x:O,y:O*T+18,'text-anchor':'end',class:'ts'},'15° below');
+el('text',{x:O,y:-O*T-8,'text-anchor':'end',class:'ts'},'7.5° above');el('text',{x:O,y:O*T+18,'text-anchor':'end',class:'ts'},'7.5° below');
 function at(t){const w=t%D,cy=Math.floor(t/D);for(let k=0;k<M;k++){const u=k*D+w,id=k-cy,p=pos(u,id),c=u<=7?OUT:HOME,f=p[2]>=0;[[BACK[k],!f],[FRONT[k],f]].forEach(([[l,e],on])=>{const d=on&&u<14?'':'none';l.style.display=e.style.display=d;if(d)return;const q=[];for(let i=0;i<=12;i++)q.push(pos(Math.max(0,u-.12*i/12),id).slice(0,2).map(z=>z.toFixed(1)).join(','));l.setAttribute('points',q.join(' '));l.style.stroke=c;l.style.opacity=f?.6:.3;e.setAttribute('cx',p[0]);e.setAttribute('cy',p[1]);e.setAttribute('r',Math.max(1.3,R(u)*.026*(1+.3*p[2])));e.style.fill=c;e.style.opacity=f?1:.6})}}
 let run=!matchMedia('(prefers-reduced-motion: reduce)').matches,t0=null,off=0,id=0;const btn=document.getElementById('pp');
 const g=t=>{if(t0===null)t0=t-off;off=t-t0;at(off/48000);id=requestAnimationFrame(g)};

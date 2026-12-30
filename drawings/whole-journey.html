@@ -11,7 +11,7 @@ function fam(m,c){for(let i=1;i<=m;i++){const q=[];for(let n=i;n<=N;n+=m)q.push(
 fam(21,'var(--out)');fam(34,'var(--back)');
 for(let n=1;n<=N;n++){const p=P(n);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:1.8,style:'fill:var(--dot)'})}
 for(let k=0;k<=7;k++)el('circle',{cx:0,cy:0,r:O/Math.pow(F,k),style:'fill:none;stroke:var(--ink);stroke-width:1.2;opacity:.8'});
-const R=u=>u<=7?O*Math.pow(F,u-7):O*Math.pow(F,7-u),pos=u=>{const a=u*TAU-Math.PI/2;return[R(u)*Math.cos(a),R(u)*Math.sin(a)]};
+const R=u=>{const x=Math.abs(u-7);return O*Math.pow(F,-(x>=.5?x:x*x+.25))},pos=u=>{const a=u*TAU-Math.PI/2;return[R(u)*Math.cos(a),R(u)*Math.sin(a)]};
 const path=(a,b)=>{const q=[];for(let v=a;v<b;v+=.012)q.push(pos(v).map(z=>z.toFixed(1)).join(','));q.push(pos(b).map(z=>z.toFixed(1)).join(','));return q.join(' ')};
 el('polyline',{points:path(0,7),style:'fill:none;stroke:'+OUT+';stroke-width:1.6;opacity:.5'});el('polyline',{points:path(7,14),style:'fill:none;stroke:'+HOME+';stroke-width:1.6;opacity:.5'});
 const t1=el('polyline',{style:'fill:none;stroke:'+OUT+';stroke-width:3.6'}),t2=el('polyline',{style:'fill:none;stroke:'+HOME+';stroke-width:3.6'});
