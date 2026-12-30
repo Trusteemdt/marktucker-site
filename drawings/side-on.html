@@ -8,7 +8,7 @@
 function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;s.appendChild(e);return e}
 const T=Math.tan(7.5*Math.PI/180);
 [-1,1].forEach(g=>el('path',{d:'M'+(-O)+' '+(-g*O*T)+'L'+O+' '+(g*O*T),style:'fill:none;stroke:var(--dot);stroke-width:.8;stroke-dasharray:3 5;opacity:.6'}));
-const R=u=>{const x=Math.abs(u-7);return O*Math.pow(F,-(x>=.5?x:x*x+.25))};
+const R=u=>{const x=Math.abs(u-7);return O*Math.pow(F,-(x>=1?x:2*x*x-x*x*x))};
 const fr=x=>x-Math.floor(x),pos=(u,id)=>{const r=R(u),a=u*TAU-Math.PI/2;return[r*Math.cos(a),-r*Math.sin((u*3+fr(id*.618034))*TAU)*Math.tan((6+1.5*fr(id*.414214))*Math.PI/180),r*Math.sin(a)/O]};
 const mk=()=>[...Array(M)].map(()=>[el('polyline',{style:'fill:none;stroke-width:1.2;stroke-linecap:round'}),el('circle',{style:'stroke:'+INK+';stroke-width:.7'})]);
 const BACK=mk();
