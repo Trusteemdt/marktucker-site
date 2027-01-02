@@ -18,4 +18,4 @@ mark@marktucker.com.au
 
 ---
 
-© 2026 Mark Tucker. All rights reserved. For education only; nothing on this site is legal, financial or tax advice.
+© 2027 Mark Tucker, as trustee of the OceanLux Private Trust. All rights reserved. Mark Tucker fills the Office of the Bailee of The Record, for the people. For education only; nothing on this site is legal, financial or tax advice.
